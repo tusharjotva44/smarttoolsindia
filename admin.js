@@ -47,7 +47,7 @@ const buttonIcons={
  globe:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
  battery:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="17" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 10h2v5h-2M7 10v5m3-5v5m3-5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
  calculator:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.8" width="14" height="18.4" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="8" y="5.8" width="8" height="3" rx=".6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8.5 12.5h1m5 0h1m-7 3.5h1m5 0h1m-7 3.5h1m5 0h1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
- play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5c-.5.3-.8.8-.8 1.5v14c0 .7.3 1.2.8 1.5L19 12 5 3.5Z" fill="currentColor" stroke="none"/></svg>'
+ play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 2.9c-.4.3-.7.8-.7 1.5v15.2c0 .7.3 1.2.7 1.5L13 12 4.2 2.9Z" fill="#34A853"/><path d="m13 12 2.6-2.7 3.2 1.8c1 .6 1 1.3 0 1.9l-3.2 1.8L13 12Z" fill="#FBBC04"/><path d="M4.2 2.9 15.6 9.3 13 12 4.2 2.9Z" fill="#4285F4"/><path d="M4.2 21.1 15.6 14.7 13 12l-8.8 9.1Z" fill="#EA4335"/></svg>'
 };
 function preview(){
  readForm();const a=data.appearance,images=data.images.length?data.images:[{url:"",alt:"No image"}];
