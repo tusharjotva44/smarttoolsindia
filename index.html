@@ -34,29 +34,31 @@
   <script defer src="script.js?v=20261206-2"></script>
 
   <style>
-    .bd-ad-section{padding:34px max(5.5vw,24px) 58px;background:#fff}
-    .bd-ad-shell{max-width:1180px;margin:0 auto;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:clamp(28px,5vw,64px);padding:clamp(26px,4vw,54px);border:1px solid #f0e3d8;border-radius:28px;background:radial-gradient(ellipse at 4% 0%,rgba(249,115,22,.13),transparent 42%),linear-gradient(125deg,#fffaf6 0%,#fff 58%,#fff5ec 100%);box-shadow:0 24px 65px rgba(74,43,20,.09)}
-    .bd-ad-shell:before{content:"";position:absolute;width:310px;height:310px;border:1px solid rgba(249,115,22,.13);border-radius:50%;right:-130px;top:-175px;box-shadow:0 0 0 28px rgba(249,115,22,.035),0 0 0 58px rgba(249,115,22,.025);pointer-events:none}
-    .bd-ad-visual{position:relative;z-index:1}
-    .bd-ad-visual img{display:block;width:100%;height:auto;max-height:390px;object-fit:contain;border-radius:18px;filter:drop-shadow(0 18px 26px rgba(39,31,25,.13))}
+    .bd-ad-section{padding:24px max(5.5vw,24px) 34px;background:#fff}
+    .bd-ad-shell{max-width:1280px;min-height:360px;margin:0 auto;position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:clamp(24px,4vw,58px);padding:clamp(24px,3.6vw,46px);border:1px solid #302d2c;border-radius:25px;background:radial-gradient(ellipse at 92% 8%,rgba(249,115,22,.34),transparent 36%),linear-gradient(115deg,#17191d 0%,#242326 58%,#30231d 100%);box-shadow:0 22px 58px rgba(24,20,18,.2)}
+    .bd-ad-shell:before{content:"";position:absolute;z-index:-1;width:420px;height:420px;right:-190px;bottom:-300px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 34px rgba(255,255,255,.035),0 0 0 72px rgba(255,255,255,.025)}
+    .bd-ad-shell:after{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:5px;background:linear-gradient(#ffb36f,#f97316,#d94e08)}
+    .bd-ad-visual{position:relative;z-index:1;padding:12px;border:1px solid rgba(255,255,255,.16);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035));box-shadow:0 18px 40px rgba(0,0,0,.24)}
+    .bd-ad-visual:before{content:"BATTERY DEALER";position:absolute;z-index:2;left:22px;top:22px;padding:7px 10px;border:1px solid rgba(255,255,255,.2);border-radius:7px;background:rgba(22,22,24,.82);color:#fff;font:800 9px Manrope,sans-serif;letter-spacing:1.3px}
+    .bd-ad-visual img{display:block;width:100%;height:260px;object-fit:contain;border-radius:11px;background:#fff}
     .bd-ad-copy{position:relative;z-index:1}
-    .bd-ad-kicker{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #f4d7c3;border-radius:99px;background:#fff;color:#b95719;font-size:10px;font-weight:800;letter-spacing:1.45px}
-    .bd-ad-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#f97316;box-shadow:0 0 0 4px #f973161c}
-    .bd-ad-copy h2{margin:20px 0 12px;color:#22212a;font:800 clamp(30px,3.5vw,46px)/1.12 Manrope,sans-serif;letter-spacing:-1.9px}
-    .bd-ad-copy h2 span{color:#f97316}
-    .bd-ad-lead{max-width:490px;margin:0;color:#6f6b70;font-size:14px;line-height:1.8}
-    .bd-ad-points{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:23px 0 24px}
-    .bd-ad-point{display:flex;align-items:center;gap:9px;min-height:42px;padding:10px 12px;border:1px solid #f1e9e2;border-radius:12px;background:rgba(255,255,255,.78);color:#39343a;font-size:11px;font-weight:700}
-    .bd-ad-point b{display:grid;place-items:center;flex:0 0 23px;width:23px;height:23px;border-radius:8px;background:#fff0e5;color:#e96512;font-size:12px}
-    .bd-ad-actions{display:flex;flex-wrap:wrap;gap:10px}
-    .bd-ad-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:45px;padding:0 16px;border-radius:12px;font-size:11px;font-weight:800;transition:transform .2s,box-shadow .2s,background .2s}
+    .bd-ad-kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid rgba(255,255,255,.2);border-radius:6px;background:rgba(255,255,255,.07);color:#ffb477;font-size:9px;font-weight:800;letter-spacing:1.7px}
+    .bd-ad-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#ff8a36;box-shadow:0 0 0 4px rgba(249,115,22,.18)}
+    .bd-ad-copy h2{margin:17px 0 11px;color:#fff;font:800 clamp(31px,3.5vw,47px)/1.08 Manrope,sans-serif;letter-spacing:-1.9px}
+    .bd-ad-copy h2 span{color:#ff8b3d}
+    .bd-ad-lead{max-width:520px;margin:0;color:#d0c9c5;font-size:13px;line-height:1.8}
+    .bd-ad-points{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:20px 0 21px}
+    .bd-ad-point{display:flex;align-items:center;gap:9px;min-height:39px;padding:8px 10px;border:1px solid rgba(255,255,255,.12);border-radius:9px;background:rgba(255,255,255,.055);color:#f4efec;font-size:10px;font-weight:650}
+    .bd-ad-point b{display:grid;place-items:center;flex:0 0 22px;width:22px;height:22px;border-radius:6px;background:#f97316;color:#fff;font-size:10px}
+    .bd-ad-actions{display:flex;flex-wrap:wrap;gap:9px}
+    .bd-ad-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:43px;padding:0 14px;border:1px solid transparent;border-radius:8px;font-size:10px;font-weight:800;transition:transform .2s,box-shadow .2s,background .2s}
     .bd-ad-btn:hover{transform:translateY(-2px)}
-    .bd-ad-btn-primary{background:#f97316;color:#fff;box-shadow:0 8px 18px #f9731633}
-    .bd-ad-btn-primary:hover{background:#e85d04;box-shadow:0 11px 22px #f9731640}
-    .bd-ad-btn-secondary{border:1px solid #ead9cc;background:#fff;color:#4b3d35}
-    .bd-ad-btn-secondary:hover{background:#fff6ef}
-    .bd-ad-footnote{margin:15px 0 0;color:#969097;font-size:10px;line-height:1.6}
-    @media(max-width:760px){.bd-ad-section{padding:20px 16px 38px}.bd-ad-shell{grid-template-columns:1fr;gap:20px;padding:22px 18px;border-radius:22px}.bd-ad-visual{order:0}.bd-ad-visual img{max-height:260px}.bd-ad-copy{order:1}.bd-ad-copy h2{font-size:34px;letter-spacing:-1.3px;margin-top:16px}.bd-ad-points{gap:8px}.bd-ad-point{font-size:10px;padding:9px}.bd-ad-actions{display:grid;grid-template-columns:1fr 1fr}.bd-ad-btn{padding:0 10px;font-size:10px}.bd-ad-btn-app{grid-column:1/-1}}
+    .bd-ad-btn-primary{background:linear-gradient(135deg,#ff963f,#f36a12);color:#fff;box-shadow:0 8px 20px rgba(249,115,22,.25)}
+    .bd-ad-btn-primary:hover{background:linear-gradient(135deg,#ffa957,#f97316);box-shadow:0 11px 24px rgba(249,115,22,.34)}
+    .bd-ad-btn-secondary{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff}
+    .bd-ad-btn-secondary:hover{background:rgba(255,255,255,.15)}
+    .bd-ad-footnote{margin:13px 0 0;color:#aaa19c;font-size:9px;letter-spacing:.25px;line-height:1.6}
+    @media(max-width:760px){.bd-ad-section{padding:16px 14px 25px}.bd-ad-shell{grid-template-columns:1fr;gap:20px;padding:19px 16px;border-radius:19px}.bd-ad-visual{order:0;padding:8px}.bd-ad-visual img{height:205px}.bd-ad-visual:before{left:16px;top:16px;font-size:8px}.bd-ad-copy{order:1}.bd-ad-copy h2{font-size:34px;letter-spacing:-1.3px;margin-top:14px}.bd-ad-points{gap:7px;margin:16px 0}.bd-ad-point{font-size:9px;padding:8px}.bd-ad-actions{display:grid;grid-template-columns:1fr 1fr}.bd-ad-btn{padding:0 8px;font-size:9px}.bd-ad-btn-app{grid-column:1/-1}}
     @media(max-width:380px){.bd-ad-points{grid-template-columns:1fr}.bd-ad-actions{grid-template-columns:1fr}.bd-ad-btn-app{grid-column:auto}}
   </style>
 </head>
@@ -68,22 +70,6 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
-      <div class="hero-content">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR EVERYDAY DIGITAL TOOLKIT</div>
-        <h1>Small tools.<br><span>Big time savings.</span></h1>
-        <p class="hero-copy">Everything you need to get little tasks done — from images and PDFs to quick calculations. Simple, speedy, and right in your browser.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#tools">Explore all tools <span>↓</span></a><div class="privacy-note"><span class="privacy-icon">✓</span><span>Simple tools, no account needed</span></div></div>
-        <div class="hero-stats"><div><strong>11</strong><span>Useful tools</span></div><i></i><div><strong>100%</strong><span>Browser-based UI</span></div><i></i><div><strong>Free</strong><span>To get started</span></div></div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="art-grid"></div><div class="float-card float-card-top"><span class="mini-icon orange">▧</span><div><b>Image tools</b><small>Resize in a few clicks</small></div><span class="float-check">✓</span></div>
-        <div class="main-illustration"><div class="illustration-glow"></div><div class="doc doc-back"><span></span><span></span><span></span></div><div class="doc doc-front"><div class="doc-top"><span class="doc-fold"></span><span class="doc-label">PDF</span></div><div class="doc-lines"><i></i><i></i><i></i><i></i></div><div class="doc-spark">✦</div></div><div class="orange-orbit orbit-a"></div><div class="orange-orbit orbit-b"></div><div class="art-bubble bubble-one">%</div><div class="art-bubble bubble-two">↗</div></div>
-        <div class="float-card float-card-bottom"><span class="mini-icon purple">⌗</span><div><b>QR generator</b><small>Ready to share</small></div><span class="float-check">✓</span></div>
-      </div>
-    </section>
-
     <section class="bd-ad-section" aria-labelledby="batteryDealerAdTitle">
       <div class="bd-ad-shell">
         <div class="bd-ad-visual">
@@ -108,6 +94,24 @@
         </div>
       </div>
     </section>
+
+    <section class="hero">
+      <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR EVERYDAY DIGITAL TOOLKIT</div>
+        <h1>Small tools.<br><span>Big time savings.</span></h1>
+        <p class="hero-copy">Everything you need to get little tasks done — from images and PDFs to quick calculations. Simple, speedy, and right in your browser.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#tools">Explore all tools <span>↓</span></a><div class="privacy-note"><span class="privacy-icon">✓</span><span>Simple tools, no account needed</span></div></div>
+        <div class="hero-stats"><div><strong>11</strong><span>Useful tools</span></div><i></i><div><strong>100%</strong><span>Browser-based UI</span></div><i></i><div><strong>Free</strong><span>To get started</span></div></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-grid"></div><div class="float-card float-card-top"><span class="mini-icon orange">▧</span><div><b>Image tools</b><small>Resize in a few clicks</small></div><span class="float-check">✓</span></div>
+        <div class="main-illustration"><div class="illustration-glow"></div><div class="doc doc-back"><span></span><span></span><span></span></div><div class="doc doc-front"><div class="doc-top"><span class="doc-fold"></span><span class="doc-label">PDF</span></div><div class="doc-lines"><i></i><i></i><i></i><i></i></div><div class="doc-spark">✦</div></div><div class="orange-orbit orbit-a"></div><div class="orange-orbit orbit-b"></div><div class="art-bubble bubble-one">%</div><div class="art-bubble bubble-two">↗</div></div>
+        <div class="float-card float-card-bottom"><span class="mini-icon purple">⌗</span><div><b>QR generator</b><small>Ready to share</small></div><span class="float-check">✓</span></div>
+      </div>
+    </section>
+
+
     <section class="tools-section" id="tools">
       <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> THE TOOLBOX</div><h2>What can we help<br class="mobile-break"> you <span>get done?</span></h2></div><p>Pick a tool and get straight to work.<br>Nothing complicated, just useful.</p></div>
       <div class="smart-search" role="search">
