@@ -32,6 +32,33 @@
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script defer src="script.js?v=20261206-2"></script>
+
+  <style>
+    .bd-ad-section{padding:34px max(5.5vw,24px) 58px;background:#fff}
+    .bd-ad-shell{max-width:1180px;margin:0 auto;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:clamp(28px,5vw,64px);padding:clamp(26px,4vw,54px);border:1px solid #f0e3d8;border-radius:28px;background:radial-gradient(ellipse at 4% 0%,rgba(249,115,22,.13),transparent 42%),linear-gradient(125deg,#fffaf6 0%,#fff 58%,#fff5ec 100%);box-shadow:0 24px 65px rgba(74,43,20,.09)}
+    .bd-ad-shell:before{content:"";position:absolute;width:310px;height:310px;border:1px solid rgba(249,115,22,.13);border-radius:50%;right:-130px;top:-175px;box-shadow:0 0 0 28px rgba(249,115,22,.035),0 0 0 58px rgba(249,115,22,.025);pointer-events:none}
+    .bd-ad-visual{position:relative;z-index:1}
+    .bd-ad-visual img{display:block;width:100%;height:auto;max-height:390px;object-fit:contain;border-radius:18px;filter:drop-shadow(0 18px 26px rgba(39,31,25,.13))}
+    .bd-ad-copy{position:relative;z-index:1}
+    .bd-ad-kicker{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #f4d7c3;border-radius:99px;background:#fff;color:#b95719;font-size:10px;font-weight:800;letter-spacing:1.45px}
+    .bd-ad-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#f97316;box-shadow:0 0 0 4px #f973161c}
+    .bd-ad-copy h2{margin:20px 0 12px;color:#22212a;font:800 clamp(30px,3.5vw,46px)/1.12 Manrope,sans-serif;letter-spacing:-1.9px}
+    .bd-ad-copy h2 span{color:#f97316}
+    .bd-ad-lead{max-width:490px;margin:0;color:#6f6b70;font-size:14px;line-height:1.8}
+    .bd-ad-points{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:23px 0 24px}
+    .bd-ad-point{display:flex;align-items:center;gap:9px;min-height:42px;padding:10px 12px;border:1px solid #f1e9e2;border-radius:12px;background:rgba(255,255,255,.78);color:#39343a;font-size:11px;font-weight:700}
+    .bd-ad-point b{display:grid;place-items:center;flex:0 0 23px;width:23px;height:23px;border-radius:8px;background:#fff0e5;color:#e96512;font-size:12px}
+    .bd-ad-actions{display:flex;flex-wrap:wrap;gap:10px}
+    .bd-ad-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:45px;padding:0 16px;border-radius:12px;font-size:11px;font-weight:800;transition:transform .2s,box-shadow .2s,background .2s}
+    .bd-ad-btn:hover{transform:translateY(-2px)}
+    .bd-ad-btn-primary{background:#f97316;color:#fff;box-shadow:0 8px 18px #f9731633}
+    .bd-ad-btn-primary:hover{background:#e85d04;box-shadow:0 11px 22px #f9731640}
+    .bd-ad-btn-secondary{border:1px solid #ead9cc;background:#fff;color:#4b3d35}
+    .bd-ad-btn-secondary:hover{background:#fff6ef}
+    .bd-ad-footnote{margin:15px 0 0;color:#969097;font-size:10px;line-height:1.6}
+    @media(max-width:760px){.bd-ad-section{padding:20px 16px 38px}.bd-ad-shell{grid-template-columns:1fr;gap:20px;padding:22px 18px;border-radius:22px}.bd-ad-visual{order:0}.bd-ad-visual img{max-height:260px}.bd-ad-copy{order:1}.bd-ad-copy h2{font-size:34px;letter-spacing:-1.3px;margin-top:16px}.bd-ad-points{gap:8px}.bd-ad-point{font-size:10px;padding:9px}.bd-ad-actions{display:grid;grid-template-columns:1fr 1fr}.bd-ad-btn{padding:0 10px;font-size:10px}.bd-ad-btn-app{grid-column:1/-1}}
+    @media(max-width:380px){.bd-ad-points{grid-template-columns:1fr}.bd-ad-actions{grid-template-columns:1fr}.bd-ad-btn-app{grid-column:auto}}
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -57,6 +84,30 @@
       </div>
     </section>
 
+    <section class="bd-ad-section" aria-labelledby="batteryDealerAdTitle">
+      <div class="bd-ad-shell">
+        <div class="bd-ad-visual">
+          <img src="baatery.jpg" alt="Battery Dealer billing and inventory management dashboard" loading="lazy" decoding="async">
+        </div>
+        <div class="bd-ad-copy">
+          <span class="bd-ad-kicker">POWERING BATTERY BUSINESSES</span>
+          <h2 id="batteryDealerAdTitle">Your battery business.<br><span>Made simpler.</span></h2>
+          <p class="bd-ad-lead">Meet Battery Dealer — a smarter workspace for battery and inverter stores. Manage billing, stock, purchases, customers and after-sales service in one place.</p>
+          <div class="bd-ad-points">
+            <div class="bd-ad-point"><b>01</b> Find the right vehicle battery</div>
+            <div class="bd-ad-point"><b>02</b> Calculate inverter & backup load</div>
+            <div class="bd-ad-point"><b>03</b> Manage billing & inventory</div>
+            <div class="bd-ad-point"><b>04</b> Keep store operations organised</div>
+          </div>
+          <div class="bd-ad-actions">
+            <a class="bd-ad-btn bd-ad-btn-primary" href="https://batterydealer.in/public/battery-finder" target="_blank" rel="noopener noreferrer">Battery Finder <span aria-hidden="true">↗</span></a>
+            <a class="bd-ad-btn bd-ad-btn-secondary" href="https://batterydealer.in/public/load-calculator" target="_blank" rel="noopener noreferrer">Load Calculator <span aria-hidden="true">↗</span></a>
+            <a class="bd-ad-btn bd-ad-btn-secondary bd-ad-btn-app" href="https://play.google.com/store/apps/details?id=in.batterydealer.app" target="_blank" rel="noopener noreferrer">Get Battery Dealer App <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="bd-ad-footnote">Battery billing · Inventory · Purchases · Customer accounts · Service</p>
+        </div>
+      </div>
+    </section>
     <section class="tools-section" id="tools">
       <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> THE TOOLBOX</div><h2>What can we help<br class="mobile-break"> you <span>get done?</span></h2></div><p>Pick a tool and get straight to work.<br>Nothing complicated, just useful.</p></div>
       <div class="smart-search" role="search">
