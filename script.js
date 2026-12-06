@@ -14,25 +14,12 @@
   function closeTool(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";modalContent.innerHTML=""}
   document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>openTool(b.dataset.tool)));
   const smartSearch=$("#smartSearch"),searchStatus=$("#searchStatus"),searchEmpty=$("#searchEmpty");
-  const searchAliases={
-    image:"photo picture jpg jpeg png webp compress resize crop",
-    imageConverter:"convert format jpg jpeg png webp image change extension",
-    pdf:"document merge split extract rotate optimize compress",
-    age:"birthday dob date years months days",
-    percentage:"percent discount increase decrease maths",
-    emi:"loan monthly payment interest finance",
-    words:"text character sentence count writing",
-    qr:"qrcode barcode link scan share",
-    units:"measurement length weight temperature distance convert",
-    gst:"tax goods services invoice rate",
-    invoice:"bill receipt business gst pdf"
-  };
   function filterTools(){
     const query=smartSearch.value.trim().toLowerCase();
     let shown=0,firstMatch=null;
     document.querySelectorAll(".tool-card[data-tool]").forEach(card=>{
-      const searchable=(card.innerText+" "+(searchAliases[card.dataset.tool]||"")).toLowerCase();
-      const match=!query||searchable.includes(query);
+      const toolName=(card.querySelector("strong")?.textContent||"").trim().toLowerCase();
+      const match=!query||toolName.includes(query);
       card.hidden=!match;
       if(match){shown++;if(!firstMatch)firstMatch=card}
     });
