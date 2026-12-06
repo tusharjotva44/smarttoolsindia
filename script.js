@@ -10,7 +10,7 @@
   function field(label,id,type="number",value="",extra=""){return '<div class="field"><label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+type+'" value="'+value+'" '+extra+'></div>'}
   function selectField(label,id,options){return '<div class="field"><label for="'+id+'">'+label+'</label><select id="'+id+'">'+options.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join("")+'</select></div>'}
   function panel(label,value,note=""){return '<div class="result-panel"><div class="result-label">'+label+'</div><div class="result-value">'+value+'</div>'+(note?'<div class="result-note">'+note+'</div>':"")+'</div>'}
-  function openTool(name){const tools={image:renderImage,pdf:renderPdf,age:renderAge,percentage:renderPercentage,emi:renderEmi,words:renderWords,qr:renderQr,units:renderUnits,gst:renderGst,invoice:renderInvoice};if(!tools[name])return;modalContent.innerHTML="";modalTitle.textContent=({image:"Image Tools",pdf:"PDF Tools",age:"Age Calculator",percentage:"Percentage Calculator",emi:"EMI Calculator",words:"Word Counter",qr:"QR Code Generator",units:"Unit Converter",gst:"GST Calculator",invoice:"Invoice Generator"})[name];modalKicker.textContent="SMARTTOOLS INDIA / "+name.toUpperCase();modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";tools[name]();$("#closeModal").focus()}
+  function openTool(name){const tools={image:renderImage,imageConverter:renderImageConverter,pdf:renderPdf,age:renderAge,percentage:renderPercentage,emi:renderEmi,words:renderWords,qr:renderQr,units:renderUnits,gst:renderGst,invoice:renderInvoice};if(!tools[name])return;modalContent.innerHTML="";modalTitle.textContent=({image:"Image Tools",imageConverter:"Image Format Converter",pdf:"PDF Tools",age:"Age Calculator",percentage:"Percentage Calculator",emi:"EMI Calculator",words:"Word Counter",qr:"QR Code Generator",units:"Unit Converter",gst:"GST Calculator",invoice:"Invoice Generator"})[name];modalKicker.textContent="SMARTTOOLS INDIA / "+name.toUpperCase();modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";tools[name]();$("#closeModal").focus()}
   function closeTool(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";modalContent.innerHTML=""}
   document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>openTool(b.dataset.tool)));
   $("#closeModal").addEventListener("click",closeTool);modal.addEventListener("click",e=>{if(e.target===modal)closeTool()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))closeTool()});
@@ -186,6 +186,94 @@
     modalContent.innerHTML='<div class="field"><label for="qrText">Website URL or text</label><input id="qrText" type="text" placeholder="https://example.com" value="https://example.com"></div><div class="field-grid">'+selectField("QR size","qrSize",[["160","Small — 160px"],["220","Medium — 220px"],["300","Large — 300px"]]).replace('<option value="220">Medium — 220px</option>','<option value="220" selected>Medium — 220px</option>')+selectField("Error correction","qrLevel",[["L","Low"],["M","Medium"],["Q","Quartile"],["H","High"]]).replace('<option value="Q">Quartile</option>','<option value="Q" selected>Quartile</option>')+'</div><button class="tool-btn" id="makeQr">Generate QR code ↗</button><div id="qrResult" class="qr-output"></div><p class="hint">The QR code is generated in your browser. Check the encoded link before sharing.</p>';
     $("#makeQr").onclick=()=>{const text=$("#qrText").value.trim();if(!text){toast("Enter a link or some text first.");return}if(typeof QRCode==="undefined"){toast("QR library did not load. Check your internet connection.");return}const out=$("#qrResult");out.innerHTML="";const box=document.createElement("div");out.appendChild(box);try{new QRCode(box,{text,width:Number($("#qrSize").value),height:Number($("#qrSize").value),correctLevel:QRCode.CorrectLevel[$("#qrLevel").value]});const dl=document.createElement("button");dl.className="tool-btn secondary";dl.textContent="Download PNG";dl.onclick=()=>{const img=box.querySelector("img"),canvas=box.querySelector("canvas"),url=img&&img.src?img.src:canvas?canvas.toDataURL("image/png"):"";if(!url){toast("Could not create a downloadable image.");return}downloadUrl(url,"smarttools-qr.png")};out.appendChild(dl)}catch(e){toast("Could not generate this QR code.")}};
   }
+  function renderImageConverter(){
+    modalContent.innerHTML=
+      '<div class="drop-zone"><strong>Choose images to convert</strong><p>Select one or more JPG, PNG or WebP images. Your files stay in this browser.</p><input type="file" id="formatImages" accept="image/*" multiple></div>'+
+      '<div class="field-grid">'+selectField("Convert all images to","formatOutput", [["image/jpeg","JPG"],["image/png","PNG"],["image/webp","WebP"]])+'</div>'+
+      '<div class="button-row"><button type="button" class="tool-btn" id="convertFormats">Convert images ↗</button></div>'+
+      '<div id="formatFileList" class="file-list" aria-live="polite">No images selected yet.</div>'+
+      '<div id="formatResults" aria-live="polite"></div>'+
+      '<p class="hint">PNG and WebP preserve transparency. JPG does not support transparent backgrounds, so transparent areas become white.</p>';
+    const input=$("#formatImages"),fileList=$("#formatFileList"),results=$("#formatResults"),convertButton=$("#convertFormats");
+    let resultUrls=[];
+    function clearResults(){
+      results.innerHTML="";
+      resultUrls.forEach(url=>URL.revokeObjectURL(url));
+      resultUrls=[];
+    }
+    input.addEventListener("change",()=>{
+      clearResults();
+      const files=Array.from(input.files||[]);
+      fileList.textContent=files.length?files.map((file,index)=>(index+1)+". "+file.name+" ("+fmt(file.size/1024)+" KB)").join(" • "):"No images selected yet.";
+    });
+    convertButton.onclick=async()=>{
+      const files=Array.from(input.files||[]);
+      if(!files.length){toast("Choose at least one image first.");return}
+      if(files.some(file=>!file.type.startsWith("image/")||!file.size)){
+        toast("One or more selected files are not valid images.");return;
+      }
+      clearResults();
+      const format=$("#formatOutput").value;
+      const ext=format==="image/jpeg"?"jpg":format==="image/png"?"png":"webp";
+      convertButton.disabled=true;
+      convertButton.textContent="Converting…";
+      let converted=0;
+      try{
+        for(const file of files){
+          let sourceUrl="";
+          try{
+            sourceUrl=URL.createObjectURL(file);
+            const imageElement=new Image();
+            await new Promise((resolve,reject)=>{
+              imageElement.onload=resolve;
+              imageElement.onerror=()=>reject(new Error("Could not open "+file.name));
+              imageElement.src=sourceUrl;
+            });
+            if(!imageElement.naturalWidth||!imageElement.naturalHeight)throw new Error("Could not read "+file.name);
+            const canvas=document.createElement("canvas");
+            canvas.width=imageElement.naturalWidth;
+            canvas.height=imageElement.naturalHeight;
+            const context=canvas.getContext("2d");
+            if(!context)throw new Error("Image conversion is not supported by this browser.");
+            if(format==="image/jpeg"){
+              context.fillStyle="#fff";
+              context.fillRect(0,0,canvas.width,canvas.height);
+            }
+            context.drawImage(imageElement,0,0);
+            const blob=await new Promise(resolve=>canvas.toBlob(resolve,format,0.92));
+            if(!blob||blob.type!==format)throw new Error("This browser could not export "+ext.toUpperCase()+" format.");
+            const outputUrl=URL.createObjectURL(blob);
+            resultUrls.push(outputUrl);
+            const row=document.createElement("div");
+            row.className="result-chip";
+            row.style.marginTop="10px";
+            const details=document.createElement("span");
+            details.textContent=file.name+" → "+fmt(blob.size/1024)+" KB";
+            const download=document.createElement("button");
+            download.type="button";
+            download.className="tool-btn secondary";
+            download.textContent="Download "+ext.toUpperCase()+" ↓";
+            download.addEventListener("click",()=>downloadUrl(outputUrl,(file.name.replace(/\.[^.]+$/,"")||"image")+"."+ext));
+            row.append(details,download);
+            results.appendChild(row);
+            converted++;
+          }catch(error){
+            const message=document.createElement("p");
+            message.className="hint";
+            message.textContent=String(error&&error.message||("Could not convert "+file.name));
+            results.appendChild(message);
+          }finally{
+            if(sourceUrl)URL.revokeObjectURL(sourceUrl);
+          }
+        }
+        if(converted)toast(converted+" image(s) converted successfully.");
+      }finally{
+        convertButton.disabled=false;
+        convertButton.textContent="Convert images ↗";
+      }
+    };
+  }
+
   function renderImage(){
     modalContent.innerHTML='<div class="drop-zone"><strong>Choose an image</strong><p>JPG, PNG, WebP and other browser-supported image formats</p><input type="file" id="imageFile" accept="image/*"></div><div id="imageControls" hidden><div class="field-grid">'+selectField("Output format","imageFormat",[["image/jpeg","JPG"],["image/png","PNG"],["image/webp","WebP"]])+'<div class="field-pair">'+field("Compress image to","targetSize","number","100",'min="1" step="any"')+selectField("Size unit","targetUnit",[["KB","KB"],["MB","MB"]])+'</div><div class="field-pair">'+field("Width (px)","imageWidth","number","",'min="1"')+field("Height (px)","imageHeight","number","",'min="1"')+'</div></div><label class="field-label"><input type="checkbox" id="keepRatio" checked> Keep aspect ratio</label><div class="button-row"><button class="tool-btn" id="processImage">Compress image ↗</button></div><div id="imageResult"></div></div><p class="hint">Set a target as low as 1 KB (for example, 5 KB). The tool first reduces encoding quality and, if needed, dimensions to get as close as possible. Very small sizes can noticeably reduce image quality; exact size is not guaranteed.</p>';
     let img=null,originalName="image";
