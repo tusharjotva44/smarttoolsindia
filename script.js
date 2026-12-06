@@ -19,7 +19,7 @@
     modalContent.innerHTML='<div class="field-grid">'+field("Date of birth","birthDate","date","","required")+field("Calculate age on","asOfDate","date",localDate())+'</div><button class="tool-btn" id="calcAge">Calculate age ↗</button><div id="ageResult"></div><p class="hint">Choose a birth date and the date you want to calculate the age on.</p>';
     $("#asOfDate").value=localDate();
     $("#calcAge").onclick=()=>{const b=$("#birthDate").value,a=$("#asOfDate").value,out=$("#ageResult");if(!b){toast("Please choose your date of birth.");return}const birth=parseDate(b),asof=parseDate(a);if(!birth||!asof||birth>asof){out.innerHTML=panel("Check your dates","Invalid date","The calculation date must be on or after your date of birth.");return}
-      let y=asof.getFullYear()-birth.getFullYear(),m=asof.getMonth()-birth.getMonth(),d=asof.getDate()-birth.getDate();if(d<0){m--;d+=daysInMonth(asof.getFullYear(),asof.getMonth()-1)}if(m<0){y--;m+=12}
+      let totalMonths=(asof.getFullYear()-birth.getFullYear())*12+asof.getMonth()-birth.getMonth();const monthAnniversary=count=>{const monthIndex=birth.getMonth()+count,year=birth.getFullYear()+Math.floor(monthIndex/12),month=monthIndex%12;return new Date(year,month,Math.min(birth.getDate(),daysInMonth(year,month)))};while(totalMonths>0&&monthAnniversary(totalMonths)>asof)totalMonths--;const anniversary=monthAnniversary(totalMonths),y=Math.floor(totalMonths/12),m=totalMonths%12,d=Math.floor((Date.UTC(asof.getFullYear(),asof.getMonth(),asof.getDate())-Date.UTC(anniversary.getFullYear(),anniversary.getMonth(),anniversary.getDate()))/86400000)
       const totalDays=Math.floor((Date.UTC(asof.getFullYear(),asof.getMonth(),asof.getDate())-Date.UTC(birth.getFullYear(),birth.getMonth(),birth.getDate()))/86400000);
       out.innerHTML=panel("Your age",y+" years, "+m+" months, "+d+" days")+'<div class="result-grid age-result-grid"><div class="result-chip"><span>Total months</span><b>'+fmt(y*12+m)+'</b></div><div class="result-chip"><span>Total weeks</span><b>'+fmt(Math.floor(totalDays/7))+'</b></div><div class="result-chip"><span>Total days</span><b>'+fmt(totalDays)+'</b></div></div>'};
     ["birthDate","asOfDate"].forEach(id=>$("#"+id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#calcAge").click()}}));
@@ -50,7 +50,7 @@
       const taxable=mode==="add"?amount:amount/(1+rate/100);
       const tax=mode==="add"?amount*rate/100:amount-taxable;
       const total=mode==="add"?amount+tax:amount;
-      result.innerHTML=panel(mode==="add"?"Total including GST":"Taxable amount before GST","₹"+fmt(total))+'<div class="result-grid"><div class="result-chip"><span>Taxable amount</span><b>₹'+fmt(taxable)+'</b></div><div class="result-chip"><span>GST ('+fmt(rate,2)+'%)</span><b>₹'+fmt(tax)+'</b></div><div class="result-chip"><span>Total amount</span><b>₹'+fmt(total)+'</b></div></div>';
+      result.innerHTML=panel(mode==="add"?"Total including GST":"Taxable amount before GST","₹"+fmt(mode==="add"?total:taxable))+'<div class="result-grid"><div class="result-chip"><span>Taxable amount</span><b>₹'+fmt(taxable)+'</b></div><div class="result-chip"><span>GST ('+fmt(rate,2)+'%)</span><b>₹'+fmt(tax)+'</b></div><div class="result-chip"><span>Total amount</span><b>₹'+fmt(total)+'</b></div></div>';
     }
     calcButton.onclick=calculateGst;
     amountInput.addEventListener("input",calculateGst);
