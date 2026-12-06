@@ -229,169 +229,185 @@
     };
   }
   function renderPdf(){
-    modalContent.innerHTML = `
-      <div class="pdf-intro">
-        <p>Choose what you want to do. Follow the short steps below.</p>
-      </div>
-      <div class="field">
-        <label for="pdfAction">What would you like to do?</label>
-        <select id="pdfAction">
-          <option value="merge">Join PDF files (Merge)</option>
-          <option value="split">Save selected pages (Extract)</option>
-          <option value="optimize">Save a cleaned PDF (Optimize)</option>
-        </select>
-      </div>
-      <div class="pdf-help" id="pdfHelp" aria-live="polite"></div>
-      <div class="drop-zone">
-        <strong id="pdfSelectTitle">Step 1 — Select PDF files</strong>
-        <p id="pdfSelectHint">Choose at least 2 PDF files to join. You can select multiple files together.</p>
-        <input type="file" id="pdfFiles" accept=".pdf,application/pdf" multiple>
-      </div>
-      <div id="pdfExtra"></div>
-      <div id="pdfFileNames" class="file-list" aria-live="polite">No files selected yet.</div>
-      <button type="button" class="tool-btn" id="processPdf">Step 2 — Create PDF</button>
-      <div id="pdfResult" aria-live="polite"></div>
-      <p class="hint">Your files are processed in this browser. They are not uploaded to a server. Some password-protected or damaged PDFs may not open.</p>
-    `;
+    modalContent.innerHTML =
+      '<div class="pdf-intro"><p>Choose what you want to do. Follow the short steps below.</p></div>'+
+      '<div class="field"><label for="pdfAction">What would you like to do?</label><select id="pdfAction">'+
+      '<option value="merge">Join PDF files (Merge)</option><option value="split">Save selected pages (Extract)</option>'+
+      '<option value="separate">Split into separate PDFs</option><option value="rotate">Rotate PDF pages</option>'+
+      '<option value="optimize">Save a cleaned PDF (Optimize)</option></select></div>'+
+      '<div class="pdf-help" id="pdfHelp" aria-live="polite"></div>'+
+      '<div class="drop-zone"><strong id="pdfSelectTitle">Step 1 — Select PDF files</strong>'+
+      '<p id="pdfSelectHint">Choose at least 2 PDF files to join. You can select multiple files together.</p>'+
+      '<input type="file" id="pdfFiles" accept=".pdf,application/pdf" multiple></div>'+
+      '<div id="pdfExtra"></div><div id="pdfFileNames" class="file-list" aria-live="polite">No files selected yet.</div>'+
+      '<button type="button" class="tool-btn" id="processPdf">Step 2 — Create PDF</button>'+
+      '<div id="pdfResult" aria-live="polite"></div>'+
+      '<p class="hint">Your files are processed in this browser. They are not uploaded to a server. Some password-protected or damaged PDFs may not open.</p>';
 
-    const action = $("#pdfAction");
-    const input = $("#pdfFiles");
-    const extra = $("#pdfExtra");
-    const names = $("#pdfFileNames");
-    const help = $("#pdfHelp");
-    const selectTitle = $("#pdfSelectTitle");
-    const selectHint = $("#pdfSelectHint");
-    const result = $("#pdfResult");
-    const processButton = $("#processPdf");
-    let outputUrl = null;
-
+    const action=$("#pdfAction"),input=$("#pdfFiles"),extra=$("#pdfExtra"),names=$("#pdfFileNames");
+    const help=$("#pdfHelp"),selectTitle=$("#pdfSelectTitle"),selectHint=$("#pdfSelectHint");
+    const result=$("#pdfResult"),processButton=$("#processPdf");
+    let outputUrls=[];
     function clearOutput(){
-      result.innerHTML = "";
-      if(outputUrl){ URL.revokeObjectURL(outputUrl); outputUrl = null; }
+      result.innerHTML="";
+      outputUrls.forEach(url=>URL.revokeObjectURL(url));
+      outputUrls=[];
     }
     function updateAction(){
-      const mode = action.value;
-      input.multiple = mode === "merge";
-      input.value = "";
-      names.textContent = "No files selected yet.";
+      const mode=action.value;
+      input.multiple=mode==="merge";
+      input.value="";
+      names.textContent="No files selected yet.";
       clearOutput();
-      if(mode === "merge"){
-        help.textContent = "Merge joins all pages from your selected PDFs in the same order shown below.";
-        selectTitle.textContent = "Step 1 — Select 2 or more PDF files";
-        selectHint.textContent = "Hold Ctrl to select multiple files, or select them together in the file picker.";
-        extra.innerHTML = "";
-      } else if(mode === "split"){
-        help.textContent = "Extract saves only the page numbers you enter. Example: 1, 3-5 saves pages 1, 3, 4 and 5.";
-        selectTitle.textContent = "Step 1 — Select one PDF file";
-        selectHint.textContent = "Choose the PDF from which you want selected pages.";
-        extra.innerHTML = '<div class="field"><label for="pdfPages">Step 2 — Which pages do you need?</label><input id="pdfPages" type="text" inputmode="text" placeholder="Example: 1, 3-5"><small class="pdf-field-note">Use commas between pages and hyphens for ranges.</small></div>';
-      } else {
-        help.textContent = "Optimize re-saves the PDF in a cleaned structure. It may reduce file size, but a smaller file is not guaranteed.";
-        selectTitle.textContent = "Step 1 — Select one PDF file";
-        selectHint.textContent = "Choose the PDF you want to re-save.";
-        extra.innerHTML = "";
+      if(mode==="merge"){
+        help.textContent="Merge joins all pages from your selected PDFs in the same order shown below.";
+        selectTitle.textContent="Step 1 — Select 2 or more PDF files";
+        selectHint.textContent="Hold Ctrl to select multiple files, or select them together in the file picker.";
+        extra.innerHTML="";
+      }else if(mode==="split"){
+        help.textContent="Extract saves the selected pages together in one new PDF. Example: 1, 3-5.";
+        selectTitle.textContent="Step 1 — Select one PDF file";
+        selectHint.textContent="Choose the PDF from which you want selected pages.";
+        extra.innerHTML='<div class="field"><label for="pdfPages">Step 2 — Which pages do you need?</label><input id="pdfPages" type="text" inputmode="text" placeholder="Example: 1, 3-5"><small class="pdf-field-note">Use commas between pages and hyphens for ranges.</small></div>';
+      }else if(mode==="separate"){
+        help.textContent="Create a separate PDF for every page, or enter page ranges to create one PDF for each range. Download each result below.";
+        selectTitle.textContent="Step 1 — Select one PDF file";
+        selectHint.textContent="Choose the PDF you want to split into separate files.";
+        extra.innerHTML=selectField("How should it split?","pdfSplitMode",[["pages","Each page as a separate PDF"],["ranges","One PDF for each page range"]])
+          +'<div class="field" id="pdfSplitRangesWrap" hidden><label for="pdfSplitRanges">Page ranges</label><input id="pdfSplitRanges" type="text" inputmode="text" placeholder="Example: 1-2, 3-5"><small class="pdf-field-note">Each comma-separated page or range becomes its own PDF.</small></div>';
+        $("#pdfSplitMode").addEventListener("change",()=>{$("#pdfSplitRangesWrap").hidden=$("#pdfSplitMode").value!=="ranges"});
+      }else if(mode==="rotate"){
+        help.textContent="Rotate every page, or enter specific page numbers. The chosen angle is added to each selected page's current rotation.";
+        selectTitle.textContent="Step 1 — Select one PDF file";
+        selectHint.textContent="Choose the PDF whose pages you want to rotate.";
+        extra.innerHTML='<div class="field-grid">'+selectField("Rotate by","pdfRotateAngle",[["90","90° clockwise"],["180","180°"],["270","270° clockwise"]])
+          +field("Pages to rotate (optional)","pdfRotatePages","text","","placeholder=\"Leave blank to rotate all pages\"")+'</div><small class="pdf-field-note">For selected pages, use a format like 1, 3-5. Leave blank to rotate every page.</small>';
+      }else{
+        help.textContent="Optimize re-saves the PDF in a cleaned structure. It may reduce file size, but a smaller file is not guaranteed.";
+        selectTitle.textContent="Step 1 — Select one PDF file";
+        selectHint.textContent="Choose the PDF you want to re-save.";
+        extra.innerHTML="";
       }
     }
-    action.addEventListener("change", updateAction);
-    input.addEventListener("change", () => {
+    action.addEventListener("change",updateAction);
+    input.addEventListener("change",()=>{
       clearOutput();
-      const files = Array.from(input.files || []);
-      names.textContent = files.length
-        ? files.map((file,index) => (index+1)+". "+file.name+" ("+fmt(file.size/1024)+" KB)").join("  •  ")
-        : "No files selected yet.";
+      const files=Array.from(input.files||[]);
+      names.textContent=files.length?files.map((file,index)=>(index+1)+". "+file.name+" ("+fmt(file.size/1024)+" KB)").join("  •  "):"No files selected yet.";
     });
     updateAction();
 
-    processButton.onclick = async () => {
-      clearOutput();
-      if(typeof PDFLib === "undefined"){
-        result.innerHTML = panel("PDF tool could not start","PDF processing library did not load","Check your internet connection, refresh the page, and try again.");
-        return;
+    function parsePageGroups(pageInput,pageCount){
+      if(!pageInput.trim())throw new Error("Enter the page numbers or ranges you want.");
+      const groups=[];
+      for(const part of pageInput.split(",")){
+        const match=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+        if(!match)throw new Error('Page format is not correct. Use a format like "1, 3-5".');
+        const first=Number(match[1]),last=match[2]?Number(match[2]):first;
+        if(first<1||last<first||last>pageCount)throw new Error("This PDF has "+pageCount+" pages. Enter page numbers between 1 and "+pageCount+".");
+        groups.push(Array.from({length:last-first+1},(_,i)=>first+i-1));
       }
-      const files = Array.from(input.files || []);
-      const mode = action.value;
-      if(!files.length){
-        result.innerHTML = panel("Select a PDF first","No file selected","Choose your PDF file using the button above.");
-        return;
-      }
-      if(mode === "merge" && files.length < 2){
-        result.innerHTML = panel("Select at least 2 PDFs","Only one file is selected","Choose two or more PDFs to join them.");
-        return;
-      }
-      if(mode !== "merge" && files.length !== 1){
-        result.innerHTML = panel("Select only 1 PDF","More than one file is selected","Change the action to Merge if you want to use multiple files.");
-        return;
-      }
-      if(files.some(file => file.size === 0 || !file.name.toLowerCase().endsWith(".pdf"))){
-        result.innerHTML = panel("Invalid file","Please select valid PDF files","The selected file must have a .pdf extension and cannot be empty.");
-        return;
-      }
+      return groups;
+    }
+    function addDownloads(items){
+      const list=document.createElement("div");
+      list.className="button-row";
+      items.forEach(item=>{
+        const url=URL.createObjectURL(item.blob);
+        outputUrls.push(url);
+        const button=document.createElement("button");
+        button.type="button";
+        button.className="tool-btn";
+        button.textContent="Download "+item.filename+" ↓";
+        button.addEventListener("click",()=>downloadUrl(url,item.filename));
+        list.appendChild(button);
+      });
+      result.appendChild(list);
+    }
 
-      processButton.disabled = true;
-      processButton.textContent = "Working…";
-      try {
-        let bytes;
-        let filename;
-        if(mode === "merge"){
-          const merged = await PDFLib.PDFDocument.create();
+    processButton.onclick=async()=>{
+      clearOutput();
+      if(typeof PDFLib==="undefined"){
+        result.innerHTML=panel("PDF tool could not start","PDF processing library did not load","Check your internet connection, refresh the page, and try again.");
+        return;
+      }
+      const files=Array.from(input.files||[]),mode=action.value;
+      if(!files.length){result.innerHTML=panel("Select a PDF first","No file selected","Choose your PDF file using the button above.");return}
+      if(mode==="merge"&&files.length<2){result.innerHTML=panel("Select at least 2 PDFs","Only one file is selected","Choose two or more PDFs to join them.");return}
+      if(mode!=="merge"&&files.length!==1){result.innerHTML=panel("Select only 1 PDF","More than one file is selected","Change the action to Merge if you want to use multiple files.");return}
+      if(files.some(file=>file.size===0||!file.name.toLowerCase().endsWith(".pdf"))){
+        result.innerHTML=panel("Invalid file","Please select valid PDF files","The selected file must have a .pdf extension and cannot be empty.");return;
+      }
+      processButton.disabled=true;
+      processButton.textContent="Working…";
+      try{
+        let outputs=[];
+        if(mode==="merge"){
+          const merged=await PDFLib.PDFDocument.create();
           for(const file of files){
-            const buffer = await file.arrayBuffer();
-            const header = new TextDecoder().decode(buffer.slice(0,1024));
-            if(!header.includes("%PDF-")) throw new Error(file.name+" does not appear to be a valid PDF.");
-            const source = await PDFLib.PDFDocument.load(buffer);
-            const copied = await merged.copyPages(source,source.getPageIndices());
-            copied.forEach(page => merged.addPage(page));
+            const buffer=await file.arrayBuffer();
+            const header=new TextDecoder().decode(buffer.slice(0,1024));
+            if(!header.includes("%PDF-"))throw new Error(file.name+" does not appear to be a valid PDF.");
+            const source=await PDFLib.PDFDocument.load(buffer);
+            const copied=await merged.copyPages(source,source.getPageIndices());
+            copied.forEach(page=>merged.addPage(page));
           }
-          if(merged.getPageCount() === 0) throw new Error("The selected PDFs do not contain any pages.");
-          bytes = await merged.save();
-          filename = "merged-pdf.pdf";
-        } else {
-          const buffer = await files[0].arrayBuffer();
-          const header = new TextDecoder().decode(buffer.slice(0,1024));
-          if(!header.includes("%PDF-")) throw new Error("This file does not appear to be a valid PDF.");
-          const source = await PDFLib.PDFDocument.load(buffer);
-          if(source.getPageCount() < 1) throw new Error("This PDF does not contain any pages.");
-          if(mode === "split"){
-            const pageInput = $("#pdfPages").value.trim();
-            if(!pageInput) throw new Error("Enter the page numbers you want, for example 1, 3-5.");
-            const pageCount = source.getPageCount();
-            const selected = new Set();
-            const parts = pageInput.split(",");
-            for(const part of parts){
-              const match = part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
-              if(!match) throw new Error('Page format is not correct. Use a format like "1, 3-5".');
-              const first = Number(match[1]);
-              const last = match[2] ? Number(match[2]) : first;
-              if(first < 1 || last < first || last > pageCount) throw new Error("This PDF has "+pageCount+" pages. Enter page numbers between 1 and "+pageCount+".");
-              for(let page=first;page<=last;page++) selected.add(page-1);
+          if(merged.getPageCount()===0)throw new Error("The selected PDFs do not contain any pages.");
+          outputs.push({bytes:await merged.save(),filename:"merged-pdf.pdf"});
+        }else{
+          const buffer=await files[0].arrayBuffer();
+          const header=new TextDecoder().decode(buffer.slice(0,1024));
+          if(!header.includes("%PDF-"))throw new Error("This file does not appear to be a valid PDF.");
+          const source=await PDFLib.PDFDocument.load(buffer);
+          const pageCount=source.getPageCount();
+          if(pageCount<1)throw new Error("This PDF does not contain any pages.");
+          if(mode==="split"){
+            const groups=parsePageGroups($("#pdfPages").value.trim(),pageCount);
+            const selected=new Set(groups.flat());
+            const extracted=await PDFLib.PDFDocument.create();
+            const copied=await extracted.copyPages(source,Array.from(selected).sort((a,b)=>a-b));
+            copied.forEach(page=>extracted.addPage(page));
+            outputs.push({bytes:await extracted.save(),filename:"extracted-pages.pdf"});
+          }else if(mode==="separate"){
+            const splitMode=$("#pdfSplitMode").value;
+            const groups=splitMode==="pages"?Array.from({length:pageCount},(_,i)=>[i]):parsePageGroups($("#pdfSplitRanges").value,pageCount);
+            if(groups.length>100)throw new Error("Please split into 100 files or fewer at a time.");
+            for(let i=0;i<groups.length;i++){
+              const part=await PDFLib.PDFDocument.create();
+              const copied=await part.copyPages(source,groups[i]);
+              copied.forEach(page=>part.addPage(page));
+              const first=groups[i][0]+1,last=groups[i][groups[i].length-1]+1;
+              const suffix=splitMode==="pages"?"page-"+first:"pages-"+first+"-"+last;
+              outputs.push({bytes:await part.save(),filename:"split-"+suffix+".pdf"});
             }
-            if(!selected.size) throw new Error("Choose at least one page to extract.");
-            const extracted = await PDFLib.PDFDocument.create();
-            const copied = await extracted.copyPages(source,Array.from(selected).sort((a,b)=>a-b));
-            copied.forEach(page => extracted.addPage(page));
-            bytes = await extracted.save();
-            filename = "extracted-pages.pdf";
-          } else {
-            bytes = await source.save({useObjectStreams:true});
-            filename = "optimized-pdf.pdf";
+          }else if(mode==="rotate"){
+            const angle=Number($("#pdfRotateAngle").value),pageInput=$("#pdfRotatePages").value.trim();
+            const selected=pageInput?new Set(parsePageGroups(pageInput,pageCount).flat()):new Set(Array.from({length:pageCount},(_,i)=>i));
+            source.getPages().forEach((page,index)=>{
+              if(selected.has(index)){
+                const current=page.getRotation().angle||0;
+                page.setRotation(PDFLib.degrees((current+angle)%360));
+              }
+            });
+            outputs.push({bytes:await source.save(),filename:"rotated-pdf.pdf"});
+          }else{
+            outputs.push({bytes:await source.save({useObjectStreams:true}),filename:"optimized-pdf.pdf"});
           }
         }
-        const blob = new Blob([bytes],{type:"application/pdf"});
-        if(!blob.size) throw new Error("The generated PDF is empty. Please try another source file.");
-        outputUrl = URL.createObjectURL(blob);
-        const sizeText = fmt(blob.size/1024)+" KB";
-        result.innerHTML = panel("Your PDF is ready",sizeText,"File name: "+filename)
-          + '<div class="button-row"><button type="button" class="tool-btn" id="downloadPdf">Download your PDF ↓</button></div>';
-        $("#downloadPdf").onclick = () => downloadUrl(outputUrl,filename);
-      } catch(error) {
-        const message = String(error && error.message || "");
-        let friendly = message || "This PDF could not be processed.";
-        if(/encrypted|password/i.test(message)) friendly = "This PDF may be password-protected. Remove its password first, then try again.";
-        else if(/Invalid PDF|Failed to parse|No PDF header|does not appear to be a valid PDF/i.test(message)) friendly = "This file is damaged or is not a valid PDF. Please choose another PDF.";
-        result.innerHTML = panel("Could not create the PDF","Please check your file",friendly);
-      } finally {
-        processButton.disabled = false;
-        processButton.textContent = "Step 2 — Create PDF";
+        const ready=outputs.map(item=>({blob:new Blob([item.bytes],{type:"application/pdf"}),filename:item.filename}));
+        if(ready.some(item=>!item.blob.size))throw new Error("The generated PDF is empty. Please try another source file.");
+        if(mode==="separate")result.innerHTML=panel("Your PDFs are ready",ready.length+" separate PDF file(s)","Download each file using its button below.");
+        else result.innerHTML=panel("Your PDF is ready",fmt(ready[0].blob.size/1024)+" KB","File name: "+ready[0].filename);
+        addDownloads(ready);
+      }catch(error){
+        const message=String(error&&error.message||"");
+        let friendly=message||"This PDF could not be processed.";
+        if(/encrypted|password/i.test(message))friendly="This PDF may be password-protected. Remove its password first, then try again.";
+        else if(/Invalid PDF|Failed to parse|No PDF header|does not appear to be a valid PDF/i.test(message))friendly="This file is damaged or is not a valid PDF. Please choose another PDF.";
+        result.innerHTML=panel("Could not create the PDF","Please check your file",friendly);
+      }finally{
+        processButton.disabled=false;
+        processButton.textContent="Step 2 — Create PDF";
       }
     };
   }
