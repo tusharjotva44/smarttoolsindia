@@ -33,3 +33,10 @@
 @media(max-width:700px){.invoice-items-table{min-width:450px}.invoice-totals{max-width:none}.invoice-section-title{margin-top:19px}}
 
 .gst-decoration{font-size:31px;top:38px;transform:rotate(-8deg);letter-spacing:1px}.invoice-decoration{font-size:29px;top:40px;transform:rotate(8deg);letter-spacing:1px}
+
+
+/* PDF tool guidance */
+.pdf-intro p{margin:0 0 14px;color:#77727a;font-size:12px;line-height:1.7}
+.pdf-help{padding:13px 15px;margin:0 0 15px;border:1px solid #ffeadb;background:#fff8f2;border-radius:11px;color:#765b4c;font-size:12px;line-height:1.7}
+.pdf-field-note{font-size:10px;line-height:1.6;color:#8d858d}
+#pdfFileNames{overflow-wrap:anywhere}
