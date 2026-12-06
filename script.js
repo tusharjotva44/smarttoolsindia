@@ -13,6 +13,41 @@
   function openTool(name){const tools={image:renderImage,imageConverter:renderImageConverter,pdf:renderPdf,age:renderAge,percentage:renderPercentage,emi:renderEmi,words:renderWords,qr:renderQr,units:renderUnits,gst:renderGst,invoice:renderInvoice};if(!tools[name])return;modalContent.innerHTML="";modalTitle.textContent=({image:"Image Tools",imageConverter:"Image Format Converter",pdf:"PDF Tools",age:"Age Calculator",percentage:"Percentage Calculator",emi:"EMI Calculator",words:"Word Counter",qr:"QR Code Generator",units:"Unit Converter",gst:"GST Calculator",invoice:"Invoice Generator"})[name];modalKicker.textContent="SMARTTOOLS INDIA / "+name.toUpperCase();modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";tools[name]();$("#closeModal").focus()}
   function closeTool(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";modalContent.innerHTML=""}
   document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>openTool(b.dataset.tool)));
+  const smartSearch=$("#smartSearch"),searchStatus=$("#searchStatus"),searchEmpty=$("#searchEmpty");
+  const searchAliases={
+    image:"photo picture jpg jpeg png webp compress resize crop",
+    imageConverter:"convert format jpg jpeg png webp image change extension",
+    pdf:"document merge split extract rotate optimize compress",
+    age:"birthday dob date years months days",
+    percentage:"percent discount increase decrease maths",
+    emi:"loan monthly payment interest finance",
+    words:"text character sentence count writing",
+    qr:"qrcode barcode link scan share",
+    units:"measurement length weight temperature distance convert",
+    gst:"tax goods services invoice rate",
+    invoice:"bill receipt business gst pdf"
+  };
+  function filterTools(){
+    const query=smartSearch.value.trim().toLowerCase();
+    let shown=0,firstMatch=null;
+    document.querySelectorAll(".tool-card[data-tool]").forEach(card=>{
+      const searchable=(card.innerText+" "+(searchAliases[card.dataset.tool]||"")).toLowerCase();
+      const match=!query||searchable.includes(query);
+      card.hidden=!match;
+      if(match){shown++;if(!firstMatch)firstMatch=card}
+    });
+    searchStatus.textContent=query?(shown+" tool"+(shown===1?"":"s")+" found"):"Showing all 11 tools";
+    searchEmpty.hidden=shown!==0;
+    return {shown,firstMatch};
+  }
+  smartSearch.addEventListener("input",filterTools);
+  smartSearch.addEventListener("keydown",event=>{
+    if(event.key==="Enter"){
+      const result=filterTools();
+      if(result.shown===1&&result.firstMatch)result.firstMatch.click();
+    }
+    if(event.key==="Escape"){smartSearch.value="";filterTools();smartSearch.blur()}
+  });
   $("#closeModal").addEventListener("click",closeTool);modal.addEventListener("click",e=>{if(e.target===modal)closeTool()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))closeTool()});
 
   function renderAge(){
