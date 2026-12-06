@@ -41,6 +41,12 @@
 
     <section class="tools-section" id="tools">
       <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> THE TOOLBOX</div><h2>What can we help<br class="mobile-break"> you <span>get done?</span></h2></div><p>Pick a tool and get straight to work.<br>Nothing complicated, just useful.</p></div>
+      <div class="smart-search" role="search">
+        <span class="smart-search-icon" aria-hidden="true">⌕</span>
+        <input id="smartSearch" type="search" placeholder="Search tools… e.g. PDF, image converter, age" autocomplete="off" aria-label="Search all tools">
+        <kbd>⌕</kbd>
+      </div>
+      <p class="search-status" id="searchStatus" aria-live="polite">Showing all 11 tools</p>
       <div class="tool-grid">
         <button class="tool-card" data-tool="image" style="--card-accent:#f97316;--card-tint:#fff0e4"><span class="tool-icon">▧</span><span class="tool-number">01 / MEDIA</span><strong>Image Tools</strong><span class="tool-description">Compress, resize and convert JPG or PNG images.</span><span class="tool-link">Open image tools <b>↗</b></span><span class="card-decoration image-decoration">▧</span></button>
         <button class="tool-card" data-tool="imageConverter" style="--card-accent:#f97316;--card-tint:#fff0e4"><span class="tool-icon">⧉</span><span class="tool-number">11 / MEDIA</span><strong>Image Format Converter</strong><span class="tool-description">Convert images between JPG, PNG and WebP formats.</span><span class="tool-link">Convert image format <b>↗</b></span><span class="card-decoration image-decoration">⇄</span></button>
@@ -54,6 +60,7 @@
         <button class="tool-card" data-tool="gst" style="--card-accent:#159f83;--card-tint:#e7f8f3"><span class="tool-icon">₹</span><span class="tool-number">09 / FINANCE</span><strong>GST Calculator</strong><span class="tool-description">Add or remove GST and calculate the tax amount instantly.</span><span class="tool-link">Calculate GST <b>↗</b></span><span class="card-decoration gst-decoration">GST</span></button>
         <button class="tool-card" data-tool="invoice" style="--card-accent:#d97706;--card-tint:#fff5df"><span class="tool-icon">▤</span><span class="tool-number">10 / BUSINESS</span><strong>Invoice Generator</strong><span class="tool-description">Create professional invoices with items, GST, discount and PDF download.</span><span class="tool-link">Create invoice <b>↗</b></span><span class="card-decoration invoice-decoration">INV</span></button>
       </div>
+      <p class="search-empty" id="searchEmpty" hidden>No matching tools found. Try another search.</p>
     </section>
 
     <section class="trust-strip" id="about"><div class="trust-symbol">✦</div><div><h3>Useful by design.</h3><p>Less hunting for the right website. More time for what matters.</p></div><div class="trust-points"><span><b>✓</b> Easy to use</span><span><b>✓</b> Works on mobile</span><span><b>✓</b> No sign-up</span></div></section>
