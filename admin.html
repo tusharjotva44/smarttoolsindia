@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f97316">
+  <title>Smart Tool — Advertisement Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .ad-admin{max-width:1180px;margin:0 auto;padding:34px 22px 70px}.admin-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}.admin-top h1{font:800 clamp(25px,4vw,34px) Manrope,sans-serif;margin:5px 0}.admin-muted{color:#817b82;font-size:12px;line-height:1.7}.admin-panel{border:1px solid #eee8e4;border-radius:18px;background:#fff;padding:22px;margin:18px 0;box-shadow:0 12px 34px #36201508}.admin-panel h2{font:800 17px Manrope,sans-serif;margin:0 0 16px}.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.admin-field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}.admin-field label{font-size:11px;font-weight:800;color:#5c555b}.admin-field input,.admin-field textarea,.admin-field select{width:100%;border:1px solid #e8e1dd;border-radius:10px;padding:11px 12px;font:13px "DM Sans",sans-serif;color:#28232a;background:#fff}.admin-field textarea{min-height:82px;resize:vertical}.admin-actions{display:flex;gap:10px;flex-wrap:wrap}.admin-btn{border:0;border-radius:10px;padding:12px 17px;background:#f97316;color:white;font-weight:800;font-size:12px}.admin-btn.secondary{background:#fff2e9;color:#bd510b;border:1px solid #ffddc8}.admin-btn.dark{background:#27232a}.admin-btn:disabled{opacity:.55;cursor:wait}.admin-status{min-height:20px;font-size:12px;color:#6e6870;margin-top:10px}.admin-list{display:grid;gap:10px}.admin-item{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:12px;border:1px solid #eee8e4;border-radius:12px;padding:10px}.admin-item img{width:76px;height:58px;object-fit:contain;background:#faf8f6;border-radius:7px}.admin-item input{width:100%;border:1px solid #e8e1dd;border-radius:8px;padding:9px;font-size:11px}.admin-item button{border:1px solid #f1d9cc;background:#fff7f1;color:#b94c0b;border-radius:8px;padding:8px;font-size:11px}.admin-feature{display:grid;grid-template-columns:75px minmax(0,1fr) auto;gap:10px;align-items:center;margin:9px 0}.admin-feature input{min-width:0;width:100%;padding:10px;border:1px solid #e8e1dd;border-radius:9px}.admin-preview{border:1px dashed #e8c7b1;border-radius:16px;padding:14px;background:#fffaf6}.admin-preview .bd-ad-section{padding:0}.admin-preview .bd-ad-shell{max-width:none}.admin-login{max-width:420px;margin:9vh auto;padding:26px;border:1px solid #eee8e4;border-radius:18px;box-shadow:0 18px 50px #3620150c}.admin-login h1{font:800 26px Manrope,sans-serif;margin:0 0 8px}.admin-hidden{display:none!important}.admin-toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.admin-top .brand{color:#25212a}@media(max-width:700px){.ad-admin{padding:24px 14px 50px}.admin-panel{padding:16px}.admin-grid{grid-template-columns:1fr}.admin-item{grid-template-columns:58px minmax(0,1fr)}.admin-item img{width:58px;height:48px}.admin-item button{grid-column:2;justify-self:start}.admin-feature{grid-template-columns:65px minmax(0,1fr)}.admin-feature button{grid-column:2;justify-self:start}.admin-top{align-items:flex-start}.admin-top .admin-btn{padding:10px}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">S<span>+</span></span><span>Smart Tool</span></a>
+    <span class="admin-muted">Advertisement editor</span>
+  </header>
+  <main class="ad-admin">
+    <section id="loginPanel" class="admin-login">
+      <h1>Sign in</h1><p class="admin-muted">Sign in with the Smart Tool account you added in Firebase Authentication.</p>
+      <form id="loginForm">
+        <div class="admin-field"><label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="username" required></div>
+        <div class="admin-field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
+        <button class="admin-btn" type="submit">Sign in</button><p id="loginStatus" class="admin-status" role="status"></p>
+      </form>
+    </section>
+
+    <section id="editorPanel" class="admin-hidden">
+      <div class="admin-top"><div><div class="admin-muted">SMART TOOL / CONTENT</div><h1>Advertisement Editor</h1><div class="admin-muted">Edit the content, save a draft, preview it, then publish when ready.</div></div><div class="admin-toolbar"><button class="admin-btn secondary" id="logoutBtn" type="button">Sign out</button></div></div>
+      <section class="admin-panel">
+        <h2>Advertisement text</h2>
+        <div class="admin-grid">
+          <div class="admin-field"><label for="kicker">Small heading</label><input id="kicker" maxlength="80"></div>
+          <div class="admin-field"><label for="title">Main heading</label><input id="title" maxlength="100"></div>
+          <div class="admin-field"><label for="titleAccent">Highlighted heading</label><input id="titleAccent" maxlength="100"></div>
+          <div class="admin-field"><label for="footnote">Short note below features</label><input id="footnote" maxlength="180"></div>
+        </div>
+        <div class="admin-field"><label for="lead">Description</label><textarea id="lead" maxlength="600"></textarea></div>
+      </section>
+      <section class="admin-panel">
+        <h2>Feature list</h2><div id="featuresList"></div>
+        <button class="admin-btn secondary" id="addFeature" type="button">+ Add feature</button>
+      </section>
+      <section class="admin-panel">
+        <h2>Images</h2><p class="admin-muted">Upload to Cloudinary or add an existing image URL. Use the arrows to change the slide order.</p>
+        <div class="admin-field"><label for="imageUpload">Upload images</label><input id="imageUpload" type="file" accept="image/*" multiple></div>
+        <div id="imagesList" class="admin-list"></div>
+        <div class="admin-field" style="max-width:220px;margin-top:14px"><label for="sliderSpeed">Slide interval (seconds)</label><input id="sliderSpeed" type="number" min="2" max="30" step="1"></div>
+      </section>
+      <section class="admin-panel">
+        <h2>Buttons</h2><div id="buttonsList"></div>
+      </section>
+      <section class="admin-panel">
+        <h2>Appearance</h2>
+        <div class="admin-grid">
+          <div class="admin-field"><label for="backgroundColor">Card background</label><input id="backgroundColor" type="color"></div>
+          <div class="admin-field"><label for="accentColor">Accent color</label><input id="accentColor" type="color"></div>
+          <div class="admin-field"><label for="textColor">Heading color</label><input id="textColor" type="color"></div>
+          <div class="admin-field"><label for="descriptionColor">Description color</label><input id="descriptionColor" type="color"></div>
+          <div class="admin-field"><label for="headingSize">Heading size (px)</label><input id="headingSize" type="number" min="20" max="56"></div>
+          <div class="admin-field"><label for="imageHeight">Image height (px)</label><input id="imageHeight" type="number" min="100" max="500"></div>
+        </div>
+      </section>
+      <section class="admin-panel">
+        <h2>Live preview</h2><div id="preview" class="admin-preview"></div>
+      </section>
+      <section class="admin-panel">
+        <div class="admin-actions"><button class="admin-btn secondary" id="saveDraft" type="button">Save Draft</button><button class="admin-btn" id="publishAd" type="button">Publish</button><button class="admin-btn dark" id="reloadDraft" type="button">Reload Saved Draft</button></div>
+        <p id="editorStatus" class="admin-status" role="status"></p>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
