@@ -229,11 +229,171 @@
     };
   }
   function renderPdf(){
-    modalContent.innerHTML='<div class="field"><label for="pdfAction">PDF action</label><select id="pdfAction"><option value="merge">Merge PDF files</option><option value="split">Extract pages from a PDF</option><option value="compress">Optimize PDF (basic)</option></select></div><div class="drop-zone"><strong>Select PDF file(s)</strong><p>For merge, choose 2 or more PDFs. For other actions, choose one PDF.</p><input type="file" id="pdfFiles" accept="application/pdf,.pdf" multiple></div><div id="pdfExtra"></div><div id="pdfFileNames" class="file-list"></div><button class="tool-btn" id="processPdf">Process PDF ↗</button><div id="pdfResult"></div><p class="hint">PDF operations use PDF-Lib in your browser. The basic optimization option removes unused objects where possible; it cannot guarantee a smaller file for every PDF.</p>';
-    $("#pdfAction").onchange=()=>{$("#pdfFiles").multiple=$("#pdfAction").value==="merge";$("#pdfExtra").innerHTML=$("#pdfAction").value==="split"?'<div class="field"><label for="pdfPages">Pages to extract (e.g. 1, 3-5)</label><input id="pdfPages" type="text" placeholder="1, 3-5"></div>':"";$("#pdfFileNames").textContent=""};
-    $("#pdfFiles").onchange=()=>{$("#pdfFileNames").textContent=Array.from($("#pdfFiles").files).map(f=>f.name+" ("+fmt(f.size/1024)+" KB)").join(" • ")};
-    $("#processPdf").onclick=async()=>{if(typeof PDFLib==="undefined"){toast("PDF library did not load. Check your internet connection.");return}const files=Array.from($("#pdfFiles").files),action=$("#pdfAction").value,out=$("#pdfResult");if(!files.length){toast("Choose at least one PDF file.");return}if(action==="merge"&&files.length<2){toast("Choose at least two PDF files to merge.");return}if(action!=="merge"&&files.length!==1){toast("Choose one PDF file for this action.");return}if(files.some(f=>f.type&&f.type!=="application/pdf"&&!f.name.toLowerCase().endsWith(".pdf"))){toast("Only PDF files are supported.");return}const btn=$("#processPdf");btn.disabled=true;btn.textContent="Processing…";out.innerHTML="";
-      try{let resultBytes,filename="smarttools-pdf.pdf";if(action==="merge"){const merged=await PDFLib.PDFDocument.create();for(const file of files){const doc=await PDFLib.PDFDocument.load(await file.arrayBuffer());const pages=await merged.copyPages(doc,doc.getPageIndices());pages.forEach(p=>merged.addPage(p))}resultBytes=await merged.save();filename="merged-pdf.pdf"}else{const doc=await PDFLib.PDFDocument.load(await files[0].arrayBuffer());if(action==="split"){const spec=$("#pdfPages").value.trim();if(!spec){toast("Enter page numbers to extract.");return}const wanted=new Set();for(const part of spec.split(",")){const p=part.trim().split("-").map(x=>Number(x.trim()));if(p.some(x=>!Number.isInteger(x)||x<1||x>doc.getPageCount())||p.length>2||(p.length===2&&p[0]>p[1]))throw new Error("Page range is invalid. This PDF has "+doc.getPageCount()+" pages.");for(let i=p[0];i<=(p[1]||p[0]);i++)wanted.add(i-1)}const newDoc=await PDFLib.PDFDocument.create(),pages=await newDoc.copyPages(doc,Array.from(wanted).sort((a,b)=>a-b));pages.forEach(p=>newDoc.addPage(p));resultBytes=await newDoc.save();filename="extracted-pages.pdf"}else{resultBytes=await doc.save({useObjectStreams:true,addDefaultPage:false});filename="optimized-pdf.pdf"}}const blob=new Blob([resultBytes],{type:"application/pdf"}),url=URL.createObjectURL(blob);out.innerHTML=panel("PDF ready",fmt(blob.size/1024)+" KB","Output file: "+filename)+'<div class="button-row"><button class="tool-btn" id="downloadPdf">Download PDF</button></div>';$("#downloadPdf").onclick=()=>downloadUrl(url,filename)}catch(err){out.innerHTML=panel("Could not process PDF","Please check the file",String(err&&err.message||"This PDF may be encrypted or unsupported."))}finally{btn.disabled=false;btn.textContent="Process PDF ↗"}};
+    modalContent.innerHTML = `
+      <div class="pdf-intro">
+        <p>Choose what you want to do. Follow the short steps below.</p>
+      </div>
+      <div class="field">
+        <label for="pdfAction">What would you like to do?</label>
+        <select id="pdfAction">
+          <option value="merge">Join PDF files (Merge)</option>
+          <option value="split">Save selected pages (Extract)</option>
+          <option value="optimize">Save a cleaned PDF (Optimize)</option>
+        </select>
+      </div>
+      <div class="pdf-help" id="pdfHelp" aria-live="polite"></div>
+      <div class="drop-zone">
+        <strong id="pdfSelectTitle">Step 1 — Select PDF files</strong>
+        <p id="pdfSelectHint">Choose at least 2 PDF files to join. You can select multiple files together.</p>
+        <input type="file" id="pdfFiles" accept=".pdf,application/pdf" multiple>
+      </div>
+      <div id="pdfExtra"></div>
+      <div id="pdfFileNames" class="file-list" aria-live="polite">No files selected yet.</div>
+      <button type="button" class="tool-btn" id="processPdf">Step 2 — Create PDF</button>
+      <div id="pdfResult" aria-live="polite"></div>
+      <p class="hint">Your files are processed in this browser. They are not uploaded to a server. Some password-protected or damaged PDFs may not open.</p>
+    `;
+
+    const action = $("#pdfAction");
+    const input = $("#pdfFiles");
+    const extra = $("#pdfExtra");
+    const names = $("#pdfFileNames");
+    const help = $("#pdfHelp");
+    const selectTitle = $("#pdfSelectTitle");
+    const selectHint = $("#pdfSelectHint");
+    const result = $("#pdfResult");
+    const processButton = $("#processPdf");
+    let outputUrl = null;
+
+    function clearOutput(){
+      result.innerHTML = "";
+      if(outputUrl){ URL.revokeObjectURL(outputUrl); outputUrl = null; }
+    }
+    function updateAction(){
+      const mode = action.value;
+      input.multiple = mode === "merge";
+      input.value = "";
+      names.textContent = "No files selected yet.";
+      clearOutput();
+      if(mode === "merge"){
+        help.textContent = "Merge joins all pages from your selected PDFs in the same order shown below.";
+        selectTitle.textContent = "Step 1 — Select 2 or more PDF files";
+        selectHint.textContent = "Hold Ctrl to select multiple files, or select them together in the file picker.";
+        extra.innerHTML = "";
+      } else if(mode === "split"){
+        help.textContent = "Extract saves only the page numbers you enter. Example: 1, 3-5 saves pages 1, 3, 4 and 5.";
+        selectTitle.textContent = "Step 1 — Select one PDF file";
+        selectHint.textContent = "Choose the PDF from which you want selected pages.";
+        extra.innerHTML = '<div class="field"><label for="pdfPages">Step 2 — Which pages do you need?</label><input id="pdfPages" type="text" inputmode="text" placeholder="Example: 1, 3-5"><small class="pdf-field-note">Use commas between pages and hyphens for ranges.</small></div>';
+      } else {
+        help.textContent = "Optimize re-saves the PDF in a cleaned structure. It may reduce file size, but a smaller file is not guaranteed.";
+        selectTitle.textContent = "Step 1 — Select one PDF file";
+        selectHint.textContent = "Choose the PDF you want to re-save.";
+        extra.innerHTML = "";
+      }
+    }
+    action.addEventListener("change", updateAction);
+    input.addEventListener("change", () => {
+      clearOutput();
+      const files = Array.from(input.files || []);
+      names.textContent = files.length
+        ? files.map((file,index) => (index+1)+". "+file.name+" ("+fmt(file.size/1024)+" KB)").join("  •  ")
+        : "No files selected yet.";
+    });
+    updateAction();
+
+    processButton.onclick = async () => {
+      clearOutput();
+      if(typeof PDFLib === "undefined"){
+        result.innerHTML = panel("PDF tool could not start","PDF processing library did not load","Check your internet connection, refresh the page, and try again.");
+        return;
+      }
+      const files = Array.from(input.files || []);
+      const mode = action.value;
+      if(!files.length){
+        result.innerHTML = panel("Select a PDF first","No file selected","Choose your PDF file using the button above.");
+        return;
+      }
+      if(mode === "merge" && files.length < 2){
+        result.innerHTML = panel("Select at least 2 PDFs","Only one file is selected","Choose two or more PDFs to join them.");
+        return;
+      }
+      if(mode !== "merge" && files.length !== 1){
+        result.innerHTML = panel("Select only 1 PDF","More than one file is selected","Change the action to Merge if you want to use multiple files.");
+        return;
+      }
+      if(files.some(file => file.size === 0 || !file.name.toLowerCase().endsWith(".pdf"))){
+        result.innerHTML = panel("Invalid file","Please select valid PDF files","The selected file must have a .pdf extension and cannot be empty.");
+        return;
+      }
+
+      processButton.disabled = true;
+      processButton.textContent = "Working…";
+      try {
+        let bytes;
+        let filename;
+        if(mode === "merge"){
+          const merged = await PDFLib.PDFDocument.create();
+          for(const file of files){
+            const buffer = await file.arrayBuffer();
+            const signature = new Uint8Array(buffer,0,Math.min(5,buffer.byteLength));
+            if(String.fromCharCode(...signature) !== "%PDF-") throw new Error(file.name+" does not appear to be a valid PDF.");
+            const source = await PDFLib.PDFDocument.load(buffer);
+            const copied = await merged.copyPages(source,source.getPageIndices());
+            copied.forEach(page => merged.addPage(page));
+          }
+          if(merged.getPageCount() === 0) throw new Error("The selected PDFs do not contain any pages.");
+          bytes = await merged.save();
+          filename = "merged-pdf.pdf";
+        } else {
+          const buffer = await files[0].arrayBuffer();
+          const signature = new Uint8Array(buffer,0,Math.min(5,buffer.byteLength));
+          if(String.fromCharCode(...signature) !== "%PDF-") throw new Error("This file does not appear to be a valid PDF.");
+          const source = await PDFLib.PDFDocument.load(buffer);
+          if(source.getPageCount() < 1) throw new Error("This PDF does not contain any pages.");
+          if(mode === "split"){
+            const pageInput = $("#pdfPages").value.trim();
+            if(!pageInput) throw new Error("Enter the page numbers you want, for example 1, 3-5.");
+            const pageCount = source.getPageCount();
+            const selected = new Set();
+            const parts = pageInput.split(",");
+            for(const part of parts){
+              const match = part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+              if(!match) throw new Error('Page format is not correct. Use a format like "1, 3-5".');
+              const first = Number(match[1]);
+              const last = match[2] ? Number(match[2]) : first;
+              if(first < 1 || last < first || last > pageCount) throw new Error("This PDF has "+pageCount+" pages. Enter page numbers between 1 and "+pageCount+".");
+              for(let page=first;page<=last;page++) selected.add(page-1);
+            }
+            if(!selected.size) throw new Error("Choose at least one page to extract.");
+            const extracted = await PDFLib.PDFDocument.create();
+            const copied = await extracted.copyPages(source,Array.from(selected).sort((a,b)=>a-b));
+            copied.forEach(page => extracted.addPage(page));
+            bytes = await extracted.save();
+            filename = "extracted-pages.pdf";
+          } else {
+            bytes = await source.save({useObjectStreams:true});
+            filename = "optimized-pdf.pdf";
+          }
+        }
+        const blob = new Blob([bytes],{type:"application/pdf"});
+        if(!blob.size) throw new Error("The generated PDF is empty. Please try another source file.");
+        outputUrl = URL.createObjectURL(blob);
+        const sizeText = fmt(blob.size/1024)+" KB";
+        result.innerHTML = panel("Your PDF is ready",sizeText,"File name: "+filename)
+          + '<div class="button-row"><button type="button" class="tool-btn" id="downloadPdf">Download your PDF ↓</button></div>';
+        $("#downloadPdf").onclick = () => downloadUrl(outputUrl,filename);
+      } catch(error) {
+        const message = String(error && error.message || "");
+        let friendly = message || "This PDF could not be processed.";
+        if(/encrypted|password/i.test(message)) friendly = "This PDF may be password-protected. Remove its password first, then try again.";
+        else if(/Invalid PDF|Failed to parse|No PDF header|does not appear to be a valid PDF/i.test(message)) friendly = "This file is damaged or is not a valid PDF. Please choose another PDF.";
+        result.innerHTML = panel("Could not create the PDF","Please check your file",friendly);
+      } finally {
+        processButton.disabled = false;
+        processButton.textContent = "Step 2 — Create PDF";
+      }
+    };
   }
   function copyText(text){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(()=>toast("Copied to clipboard.")).catch(()=>fallbackCopy(text))}else fallbackCopy(text)}
   function fallbackCopy(text){const t=document.createElement("textarea");t.value=text;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy");toast("Copied to clipboard.")}catch(e){toast("Copy failed. Please select and copy manually.")}t.remove()}
