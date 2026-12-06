@@ -336,8 +336,8 @@
           const merged = await PDFLib.PDFDocument.create();
           for(const file of files){
             const buffer = await file.arrayBuffer();
-            const signature = new Uint8Array(buffer,0,Math.min(5,buffer.byteLength));
-            if(String.fromCharCode(...signature) !== "%PDF-") throw new Error(file.name+" does not appear to be a valid PDF.");
+            const header = new TextDecoder().decode(buffer.slice(0,1024));
+            if(!header.includes("%PDF-")) throw new Error(file.name+" does not appear to be a valid PDF.");
             const source = await PDFLib.PDFDocument.load(buffer);
             const copied = await merged.copyPages(source,source.getPageIndices());
             copied.forEach(page => merged.addPage(page));
@@ -347,8 +347,8 @@
           filename = "merged-pdf.pdf";
         } else {
           const buffer = await files[0].arrayBuffer();
-          const signature = new Uint8Array(buffer,0,Math.min(5,buffer.byteLength));
-          if(String.fromCharCode(...signature) !== "%PDF-") throw new Error("This file does not appear to be a valid PDF.");
+          const header = new TextDecoder().decode(buffer.slice(0,1024));
+          if(!header.includes("%PDF-")) throw new Error("This file does not appear to be a valid PDF.");
           const source = await PDFLib.PDFDocument.load(buffer);
           if(source.getPageCount() < 1) throw new Error("This PDF does not contain any pages.");
           if(mode === "split"){
