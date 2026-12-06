@@ -55,3 +55,35 @@
 
 /* Recently used tools */
 .recent-section{margin:0 0 24px;padding:17px 19px;border:1px solid #f0edf0;border-radius:15px;background:#fffdfb}.recent-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.recent-heading h3{margin:0;font:800 13px Manrope,sans-serif;letter-spacing:-.2px}.recent-heading button{border:0;background:transparent;color:#9a8d87;font-size:10px;font-weight:700;cursor:pointer}.recent-list{display:flex;gap:9px;flex-wrap:wrap}.recent-tool{border:1px solid #f3e4d9;background:#fff8f2;color:#9b4a18;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:700;cursor:pointer;transition:.2s}.recent-tool:hover{border-color:#f97316;background:#fff0e4}
+
+/* Premium About section — scoped only to #about */
+.about-section{padding:0 max(8vw,28px) 82px}
+.about-shell{position:relative;overflow:hidden;padding:36px 38px 25px;border:1px solid #f1e6de;border-radius:25px;background:radial-gradient(ellipse at 94% 0%,#ffead9 0,rgba(255,248,242,.72) 25%,transparent 52%),linear-gradient(135deg,#fff 0%,#fffaf6 100%);box-shadow:0 22px 60px rgba(65,39,20,.055)}
+.about-topline{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.about-kicker{display:flex;align-items:center;gap:9px;font-size:9px;font-weight:800;letter-spacing:1.7px;color:#9c6a4d}
+.about-kicker i{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px #f9731618}
+.about-index{font-size:8px;letter-spacing:1.3px;font-weight:800;color:#b1a19a}
+.about-index b{color:var(--orange);padding:0 5px}
+.about-main{display:grid;grid-template-columns:1.25fr .75fr;gap:50px;align-items:end;padding:40px 0 34px}
+.about-copy h2{font:800 clamp(35px,4vw,51px)/1.08 Manrope,sans-serif;letter-spacing:-2.6px;margin:0 0 18px}
+.about-copy h2 span{color:var(--orange)}
+.about-lead{font:700 15px/1.7 Manrope,sans-serif;color:#39333a;max-width:520px;margin:0 0 8px}
+.about-description{font-size:12px;line-height:1.9;color:#81777a;max-width:590px;margin:0}
+.about-side{position:relative;padding:23px 23px 20px;border:1px solid #f4e4d8;border-radius:18px;background:rgba(255,255,255,.78);box-shadow:0 12px 30px rgba(65,39,20,.045)}
+.about-note-mark{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:#fff0e4;color:var(--orange);font-size:20px}
+.about-side p{font:700 13px/1.8 Manrope,sans-serif;color:#494047;margin:14px 0 16px}
+.about-link{display:inline-flex;align-items:center;gap:15px;color:#df650f;font-size:10px;font-weight:800}
+.about-link span{font-size:15px;transition:transform .2s}
+.about-link:hover span{transform:translate(3px,-2px)}
+.about-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.about-benefit{position:relative;display:flex;align-items:flex-start;gap:12px;min-height:112px;padding:17px 15px;border:1px solid #f0e9e4;border-radius:15px;background:rgba(255,255,255,.83)}
+.about-benefit-icon{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#fff1e6;color:var(--orange);font-size:17px;font-weight:800}
+.about-benefit h3{font:800 12px Manrope,sans-serif;margin:2px 0 6px;color:#302a30}
+.about-benefit p{font-size:10px;line-height:1.7;color:#8a8082;margin:0;max-width:190px}
+.about-benefit-no{position:absolute;right:13px;top:12px;font-size:8px;letter-spacing:1px;font-weight:800;color:#c9bdb7}
+.about-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:23px;padding-top:17px;border-top:1px solid #f0e8e2}
+.about-bottom span:first-child{font-size:10px;font-weight:700;color:#796f70}
+.about-bottom span:first-child b{color:var(--orange);margin-right:6px}
+.about-bottom span:last-child{font-size:8px;letter-spacing:1.2px;font-weight:800;color:#b1a19a}
+@media(max-width:1000px){.about-section{padding-left:5vw;padding-right:5vw}.about-main{gap:25px}}
+@media(max-width:700px){.about-section{padding:0 20px 48px}.about-shell{padding:25px 19px 19px;border-radius:20px}.about-index{display:none}.about-main{grid-template-columns:1fr;gap:20px;padding:29px 0 23px}.about-copy h2{font-size:39px;letter-spacing:-2px}.about-lead{font-size:13px}.about-description{font-size:11px}.about-side{padding:18px}.about-benefits{grid-template-columns:1fr;gap:9px}.about-benefit{min-height:unset;padding:14px}.about-benefit p{max-width:none}.about-bottom{align-items:flex-start;flex-direction:column;gap:8px;margin-top:18px}.about-bottom span:last-child{font-size:7px}}
