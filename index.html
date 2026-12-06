@@ -52,7 +52,10 @@
     .bd-ad-point b{display:grid;place-items:center;flex:0 0 22px;width:22px;height:22px;border-radius:6px;background:#f97316;color:#fff;font-size:10px}
     .bd-ad-actions{display:flex;flex-wrap:wrap;gap:9px}
     .bd-ad-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:43px;padding:0 14px;border:1px solid transparent;border-radius:8px;font-size:10px;font-weight:800;transition:transform .2s,box-shadow .2s,background .2s}
+    .bd-ad-btn svg{width:16px;height:16px;flex:0 0 16px}
     .bd-ad-btn:hover{transform:translateY(-2px)}
+    .bd-ad-btn-website{border-color:rgba(255,155,83,.65);background:linear-gradient(135deg,rgba(249,115,22,.22),rgba(255,255,255,.09));color:#ffd0ad;box-shadow:inset 0 0 0 1px rgba(249,115,22,.08),0 7px 18px rgba(0,0,0,.13)}
+    .bd-ad-btn-website:hover{background:linear-gradient(135deg,rgba(249,115,22,.34),rgba(255,255,255,.13));box-shadow:0 10px 24px rgba(249,115,22,.2)}
     .bd-ad-btn-primary{background:linear-gradient(135deg,#ff963f,#f36a12);color:#fff;box-shadow:0 8px 20px rgba(249,115,22,.25)}
     .bd-ad-btn-primary:hover{background:linear-gradient(135deg,#ffa957,#f97316);box-shadow:0 11px 24px rgba(249,115,22,.34)}
     .bd-ad-btn-secondary{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff}
@@ -88,7 +91,8 @@
           <div class="bd-ad-actions">
             <a class="bd-ad-btn bd-ad-btn-primary" href="https://batterydealer.in/public/battery-finder" target="_blank" rel="noopener noreferrer">Battery Finder <span aria-hidden="true">↗</span></a>
             <a class="bd-ad-btn bd-ad-btn-secondary" href="https://batterydealer.in/public/load-calculator" target="_blank" rel="noopener noreferrer">Load Calculator <span aria-hidden="true">↗</span></a>
-            <a class="bd-ad-btn bd-ad-btn-secondary bd-ad-btn-app" href="https://play.google.com/store/apps/details?id=in.batterydealer.app" target="_blank" rel="noopener noreferrer">Get Battery Dealer App <span aria-hidden="true">↗</span></a>
+            <a class="bd-ad-btn bd-ad-btn-website" href="https://batterydealer.in/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg> Visit BatteryDealer.in <span aria-hidden="true">↗</span></a>
+            <a class="bd-ad-btn bd-ad-btn-secondary bd-ad-btn-app" href="https://play.google.com/store/apps/details?id=in.batterydealer.app" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 2.9c-.4.3-.7.8-.7 1.5v15.2c0 .7.3 1.2.7 1.5L13 12 4.2 2.9Z" fill="#34A853"/><path d="m13 12 2.6-2.7 3.2 1.8c1 .6 1 1.3 0 1.9l-3.2 1.8L13 12Z" fill="#FBBC04"/><path d="M4.2 2.9 15.6 9.3 13 12 4.2 2.9Z" fill="#4285F4"/><path d="M4.2 21.1 15.6 14.7 13 12l-8.8 9.1Z" fill="#EA4335"/></svg> Get Battery Dealer App</a>
           </div>
           <p class="bd-ad-footnote">Battery billing · Inventory · Purchases · Customer accounts · Service</p>
         </div>
