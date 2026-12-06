@@ -40,7 +40,18 @@
     .bd-ad-shell:after{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:5px;background:linear-gradient(#ffb36f,#f97316,#d94e08)}
     .bd-ad-visual{position:relative;z-index:1;padding:12px;border:1px solid rgba(255,255,255,.16);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035));box-shadow:0 18px 40px rgba(0,0,0,.24)}
     .bd-ad-visual:before{content:"BATTERY DEALER";position:absolute;z-index:2;left:22px;top:22px;padding:7px 10px;border:1px solid rgba(255,255,255,.2);border-radius:7px;background:rgba(22,22,24,.82);color:#fff;font:800 9px Manrope,sans-serif;letter-spacing:1.3px}
+    .bd-ad-slider{position:relative;overflow:hidden;border-radius:11px;background:#fff}
+    .bd-ad-track{display:flex;transition:transform .55s ease;will-change:transform}
+    .bd-ad-slide{flex:0 0 100%;min-width:0}
     .bd-ad-visual img{display:block;width:100%;height:380px;object-fit:contain;border-radius:11px;background:#fff}
+    .bd-ad-slider-btn{position:absolute;z-index:3;top:50%;display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(25,25,27,.72);color:#fff;font-size:22px;line-height:1;cursor:pointer;transform:translateY(-50%);transition:background .2s ease}
+    .bd-ad-slider-btn:hover{background:#f97316}
+    .bd-ad-slider-btn:focus-visible,.bd-ad-slider-dot:focus-visible{outline:2px solid #f97316;outline-offset:3px}
+    .bd-ad-slider-prev{left:12px}.bd-ad-slider-next{right:12px}
+    .bd-ad-slider-dots{position:absolute;z-index:3;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:7px}
+    .bd-ad-slider-dot{width:8px;height:8px;padding:0;border:1px solid #fff;border-radius:50%;background:rgba(35,35,35,.48);cursor:pointer}
+    .bd-ad-slider-dot[aria-current="true"]{width:21px;border-radius:8px;background:#f97316;border-color:#f97316}
+    @media(prefers-reduced-motion:reduce){.bd-ad-track{transition:none}}
     .bd-ad-copy{position:relative;z-index:1}
     .bd-ad-kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid rgba(255,255,255,.2);border-radius:6px;background:rgba(255,255,255,.07);color:#ffb477;font-size:9px;font-weight:800;letter-spacing:1.7px}
     .bd-ad-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#ff8a36;box-shadow:0 0 0 4px rgba(249,115,22,.18)}
@@ -59,7 +70,7 @@
     .bd-ad-btn:hover span[aria-hidden="true"]{color:#fff;border-color:rgba(255,255,255,.72);background:rgba(255,255,255,.16);transform:translate(2px,-2px)}
     .bd-ad-btn:focus-visible{outline:2px solid #ffad70;outline-offset:3px}
     .bd-ad-footnote{margin:13px 0 0;color:#aaa19c;font-size:9px;letter-spacing:.25px;line-height:1.6}
-    @media(max-width:760px){.bd-ad-section{padding:16px 14px 25px}.bd-ad-shell{grid-template-columns:1fr;gap:20px;padding:19px 16px;border-radius:19px}.bd-ad-visual{order:0;padding:8px}.bd-ad-visual img{height:280px}.bd-ad-visual:before{left:16px;top:16px;font-size:8px}.bd-ad-copy{order:1}.bd-ad-copy h2{font-size:34px;letter-spacing:-1.3px;margin-top:14px}.bd-ad-points{gap:7px;margin:16px 0}.bd-ad-point{font-size:9px;padding:8px}.bd-ad-actions{display:grid;grid-template-columns:1fr 1fr}.bd-ad-btn{padding:0 8px;font-size:9px}.bd-ad-btn-app{grid-column:1/-1}}
+    @media(max-width:760px){.bd-ad-section{padding:16px 14px 25px}.bd-ad-shell{grid-template-columns:1fr;gap:20px;padding:19px 16px;border-radius:19px}.bd-ad-visual{order:0;padding:8px}.bd-ad-visual img{height:280px}.bd-ad-slider-btn{width:32px;height:32px;font-size:19px}.bd-ad-slider-dots{bottom:9px}.bd-ad-visual:before{left:16px;top:16px;font-size:8px}.bd-ad-copy{order:1}.bd-ad-copy h2{font-size:34px;letter-spacing:-1.3px;margin-top:14px}.bd-ad-points{gap:7px;margin:16px 0}.bd-ad-point{font-size:9px;padding:8px}.bd-ad-actions{display:grid;grid-template-columns:1fr 1fr}.bd-ad-btn{padding:0 8px;font-size:9px}.bd-ad-btn-app{grid-column:1/-1}}
     @media(max-width:380px){.bd-ad-points{grid-template-columns:1fr}.bd-ad-actions{grid-template-columns:1fr}.bd-ad-btn-app{grid-column:auto}}
   </style>
 </head>
@@ -74,7 +85,20 @@
     <section class="bd-ad-section" aria-labelledby="batteryDealerAdTitle">
       <div class="bd-ad-shell">
         <div class="bd-ad-visual">
-          <img src="baatery.jpg" alt="Battery Dealer billing and inventory management dashboard" loading="lazy" decoding="async">
+          <div class="bd-ad-slider" id="bdAdSlider" aria-label="Battery Dealer product and app screenshots">
+            <div class="bd-ad-track" id="bdAdTrack">
+              <div class="bd-ad-slide"><img src="baatery.jpg" alt="Battery Dealer dashboard screenshot" loading="eager" decoding="async"></div>
+              <div class="bd-ad-slide"><img src="image1.jpg" alt="Battery Dealer feature screenshot 1" loading="lazy" decoding="async"></div>
+              <div class="bd-ad-slide"><img src="image2.jpg" alt="Battery Dealer feature screenshot 2" loading="lazy" decoding="async"></div>
+              <div class="bd-ad-slide"><img src="image3.jpg" alt="Battery Dealer feature screenshot 3" loading="lazy" decoding="async"></div>
+              <div class="bd-ad-slide"><img src="appimage1.jpeg" alt="Battery Dealer mobile app screenshot 1" loading="lazy" decoding="async"></div>
+              <div class="bd-ad-slide"><img src="appimage2.jpeg" alt="Battery Dealer mobile app screenshot 2" loading="lazy" decoding="async"></div>
+              <div class="bd-ad-slide"><img src="appimage3.webp" alt="Battery Dealer mobile app screenshot 3" loading="lazy" decoding="async"></div>
+            </div>
+            <button class="bd-ad-slider-btn bd-ad-slider-prev" type="button" id="bdAdPrev" aria-label="Previous image">‹</button>
+            <button class="bd-ad-slider-btn bd-ad-slider-next" type="button" id="bdAdNext" aria-label="Next image">›</button>
+            <div class="bd-ad-slider-dots" id="bdAdDots" aria-label="Choose image"></div>
+          </div>
         </div>
         <div class="bd-ad-copy">
           <span class="bd-ad-kicker">POWERING BATTERY BUSINESSES</span>
@@ -102,8 +126,48 @@
       </div>
     </section>
 
-
-
+    <script>
+      (() => {
+        const slider = document.getElementById('bdAdSlider');
+        const track = document.getElementById('bdAdTrack');
+        const dots = document.getElementById('bdAdDots');
+        if (!slider || !track || !dots) return;
+        const slides = Array.from(track.children);
+        let current = 0;
+        let timer;
+        slides.forEach((_, index) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'bd-ad-slider-dot';
+          dot.setAttribute('aria-label', 'Show image ' + (index + 1));
+          dot.addEventListener('click', () => show(index));
+          dots.appendChild(dot);
+        });
+        const dotButtons = Array.from(dots.children);
+        function show(index) {
+          current = (index + slides.length) % slides.length;
+          track.style.transform = 'translateX(-' + (current * 100) + '%)';
+          dotButtons.forEach((dot, i) => dot.setAttribute('aria-current', i === current ? 'true' : 'false'));
+        }
+        function start() {
+          stop();
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            timer = window.setInterval(() => show(current + 1), 4000);
+          }
+        }
+        function stop() {
+          if (timer) window.clearInterval(timer);
+        }
+        document.getElementById('bdAdPrev').addEventListener('click', () => { show(current - 1); start(); });
+        document.getElementById('bdAdNext').addEventListener('click', () => { show(current + 1); start(); });
+        slider.addEventListener('mouseenter', stop);
+        slider.addEventListener('mouseleave', start);
+        slider.addEventListener('focusin', stop);
+        slider.addEventListener('focusout', start);
+        show(0);
+        start();
+      })();
+    </script>
 
     <section class="tools-section" id="tools">
       <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> THE TOOLBOX</div><h2>What can we help<br class="mobile-break"> you <span>get done?</span></h2></div><p>Pick a tool and get straight to work.<br>Nothing complicated, just useful.</p></div>
