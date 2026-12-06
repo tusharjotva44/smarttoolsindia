@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-# Sitemap URL will be added after the live website domain is confirmed.
+Sitemap: https://smart-tool-5bece.web.app/sitemap.xml
