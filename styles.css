@@ -31,3 +31,5 @@
 .invoice-grand-total b{color:#c6530d;font-size:17px}
 .invoice-actions{margin-top:18px}
 @media(max-width:700px){.invoice-items-table{min-width:450px}.invoice-totals{max-width:none}.invoice-section-title{margin-top:19px}}
+
+.gst-decoration{font-size:31px;top:38px;transform:rotate(-8deg);letter-spacing:1px}.invoice-decoration{font-size:29px;top:40px;transform:rotate(8deg);letter-spacing:1px}
