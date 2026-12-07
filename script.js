@@ -12,7 +12,7 @@
   function panel(label,value,note=""){return '<div class="result-panel"><div class="result-label">'+label+'</div><div class="result-value">'+value+'</div>'+(note?'<div class="result-note">'+note+'</div>':"")+'</div>'}
   function openTool(name,syncUrl=true){const tools={image:renderImage,imageConverter:renderImageConverter,pdf:renderPdf,age:renderAge,percentage:renderPercentage,emi:renderEmi,words:renderWords,qr:renderQr,units:renderUnits,gst:renderGst,invoice:renderInvoice};if(!tools[name])return;if(syncUrl){const route=toolRoutes[name];if(route&&location.pathname!==route)history.pushState({tool:name},"",route)}applyToolSeo(name);saveRecentTool(name);modalContent.innerHTML="";modalTitle.textContent=({image:"Image Tools",imageConverter:"Image Format Converter",pdf:"PDF Tools",age:"Age Calculator",percentage:"Percentage Calculator",emi:"EMI Calculator",words:"Word Counter",qr:"QR Code Generator",units:"Unit Converter",gst:"GST Calculator",invoice:"Invoice Generator"})[name];modalKicker.textContent="SMART TOOL / "+name.toUpperCase();modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";tools[name]();$("#closeModal").focus()}
   function closeTool(syncUrl=true){if(syncUrl&&location.pathname!=="/"){history.pushState({tool:null},"","/")}applyToolSeo(null);modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";modalContent.innerHTML=""}
-  document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>openTool(b.dataset.tool)));
+  document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",event=>{if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();openTool(b.dataset.tool)}));
   const recentToolsEl=$("#recentTools"),recentSection=$("#recentSection"),recentStorageKey="smarttools-recent-v1";
   const toolLabels={image:"Image Tools",imageConverter:"Image Format Converter",pdf:"PDF Tools",age:"Age Calculator",percentage:"Percentage Calculator",emi:"EMI Calculator",words:"Word Counter",qr:"QR Code Generator",units:"Unit Converter",gst:"GST Calculator",invoice:"Invoice Generator"};
   function readRecentTools(){try{const saved=JSON.parse(localStorage.getItem(recentStorageKey)||"[]");return Array.isArray(saved)?saved.filter(name=>Object.prototype.hasOwnProperty.call(toolLabels,name)).slice(0,5):[]}catch{return []}}
@@ -584,5 +584,6 @@
   });
   const initialTool=toolFromPath();
   if(initialTool)openTool(initialTool,false);
+  else applyToolSeo(null);
 
 })();
