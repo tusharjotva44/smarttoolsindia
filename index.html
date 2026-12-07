@@ -74,6 +74,30 @@
     @media(max-width:760px){.bd-ad-section{padding:10px 14px 14px}.bd-ad-shell{grid-template-columns:1fr;gap:13px;padding:13px 12px;border-radius:19px}.bd-ad-visual{order:0;padding:8px}.bd-ad-visual img{height:160px}.bd-ad-slide:first-child img{height:145px}.bd-ad-slider-btn{width:32px;height:32px;font-size:19px}.bd-ad-slider-dots{bottom:9px}.bd-ad-visual:before{left:16px;top:16px;font-size:8px}.bd-ad-copy{order:1}.bd-ad-copy h2{font-size:28px;letter-spacing:-1.1px;margin-top:10px}.bd-ad-points{gap:6px;margin:10px 0}.bd-ad-point{font-size:9px;padding:5px 7px}.bd-ad-actions{display:grid;grid-template-columns:1fr 1fr}.bd-ad-btn{padding:0 8px;font-size:9px}.bd-ad-btn-app{grid-column:1/-1}}
     @media(max-width:380px){.bd-ad-points{grid-template-columns:1fr}.bd-ad-actions{grid-template-columns:1fr}.bd-ad-btn-app{grid-column:auto}}
 
+    /* Mobile-only Battery Dealer ad fixes. Desktop styles remain unchanged. */
+    @media(max-width:760px){
+      .bd-ad-section .bd-ad-shell{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+      .bd-ad-section .bd-ad-visual,.bd-ad-section .bd-ad-copy{width:100%;min-width:0}
+      .bd-ad-section .bd-ad-visual img{height:clamp(145px,42vw,190px)!important;max-width:100%;object-fit:contain}
+      .bd-ad-section .bd-ad-copy h2{font-size:clamp(25px,6vw,32px)!important;line-height:1.12;letter-spacing:-.8px}
+      .bd-ad-section .bd-ad-lead{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+      .bd-ad-section .bd-ad-points{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+      .bd-ad-section .bd-ad-point{min-width:0;min-height:42px;padding:8px 9px;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+      .bd-ad-section .bd-ad-point-icon{flex:0 0 24px;width:24px;height:24px}
+      .bd-ad-section .bd-ad-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .bd-ad-section .bd-ad-btn{min-width:0;min-height:42px;padding:8px 9px;font-size:10px;line-height:1.3;text-align:center;white-space:normal;overflow-wrap:anywhere}
+      .bd-ad-section .bd-ad-btn-app{grid-column:1/-1}
+      .bd-ad-section .bd-ad-footnote{font-size:10px;line-height:1.5}
+    }
+    @media(max-width:480px){
+      .bd-ad-section{padding:9px 10px 13px}
+      .bd-ad-section .bd-ad-shell{padding:11px 10px!important;border-radius:16px}
+      .bd-ad-section .bd-ad-points{grid-template-columns:minmax(0,1fr)!important}
+      .bd-ad-section .bd-ad-point{min-height:40px;font-size:11px}
+      .bd-ad-section .bd-ad-actions{grid-template-columns:minmax(0,1fr)}
+      .bd-ad-section .bd-ad-btn-app{grid-column:auto}
+      .bd-ad-section .bd-ad-slider-btn{width:30px;height:30px}
+    }
     .bd-ad-section:not(.bd-ad-ready){visibility:hidden}
     /* Battery Dealer ad: subtle premium motion and hover feedback */
     .bd-ad-section .bd-ad-shell{
