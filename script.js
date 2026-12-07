@@ -10,8 +10,8 @@
   function field(label,id,type="number",value="",extra=""){return '<div class="field"><label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+type+'" value="'+value+'" '+extra+'></div>'}
   function selectField(label,id,options){return '<div class="field"><label for="'+id+'">'+label+'</label><select id="'+id+'">'+options.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join("")+'</select></div>'}
   function panel(label,value,note=""){return '<div class="result-panel"><div class="result-label">'+label+'</div><div class="result-value">'+value+'</div>'+(note?'<div class="result-note">'+note+'</div>':"")+'</div>'}
-  function openTool(name){const tools={image:renderImage,imageConverter:renderImageConverter,pdf:renderPdf,age:renderAge,percentage:renderPercentage,emi:renderEmi,words:renderWords,qr:renderQr,units:renderUnits,gst:renderGst,invoice:renderInvoice};if(!tools[name])return;saveRecentTool(name);modalContent.innerHTML="";modalTitle.textContent=({image:"Image Tools",imageConverter:"Image Format Converter",pdf:"PDF Tools",age:"Age Calculator",percentage:"Percentage Calculator",emi:"EMI Calculator",words:"Word Counter",qr:"QR Code Generator",units:"Unit Converter",gst:"GST Calculator",invoice:"Invoice Generator"})[name];modalKicker.textContent="SMART TOOL / "+name.toUpperCase();modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";tools[name]();$("#closeModal").focus()}
-  function closeTool(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";modalContent.innerHTML=""}
+  function openTool(name,syncUrl=true){const tools={image:renderImage,imageConverter:renderImageConverter,pdf:renderPdf,age:renderAge,percentage:renderPercentage,emi:renderEmi,words:renderWords,qr:renderQr,units:renderUnits,gst:renderGst,invoice:renderInvoice};if(!tools[name])return;if(syncUrl){const route=toolRoutes[name];if(route&&location.pathname!==route)history.pushState({tool:name},"",route)}applyToolSeo(name);saveRecentTool(name);modalContent.innerHTML="";modalTitle.textContent=({image:"Image Tools",imageConverter:"Image Format Converter",pdf:"PDF Tools",age:"Age Calculator",percentage:"Percentage Calculator",emi:"EMI Calculator",words:"Word Counter",qr:"QR Code Generator",units:"Unit Converter",gst:"GST Calculator",invoice:"Invoice Generator"})[name];modalKicker.textContent="SMART TOOL / "+name.toUpperCase();modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";tools[name]();$("#closeModal").focus()}
+  function closeTool(syncUrl=true){if(syncUrl&&location.pathname!=="/"){history.pushState({tool:null},"","/")}applyToolSeo(null);modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";modalContent.innerHTML=""}
   document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>openTool(b.dataset.tool)));
   const recentToolsEl=$("#recentTools"),recentSection=$("#recentSection"),recentStorageKey="smarttools-recent-v1";
   const toolLabels={image:"Image Tools",imageConverter:"Image Format Converter",pdf:"PDF Tools",age:"Age Calculator",percentage:"Percentage Calculator",emi:"EMI Calculator",words:"Word Counter",qr:"QR Code Generator",units:"Unit Converter",gst:"GST Calculator",invoice:"Invoice Generator"};
@@ -531,4 +531,58 @@
   function copyText(text){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(()=>toast("Copied to clipboard.")).catch(()=>fallbackCopy(text))}else fallbackCopy(text)}
   function fallbackCopy(text){const t=document.createElement("textarea");t.value=text;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy");toast("Copied to clipboard.")}catch(e){toast("Copy failed. Please select and copy manually.")}t.remove()}
   function downloadUrl(url,name){const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+
+  const toolRoutes={
+    image:"/image-tools",
+    imageConverter:"/image-converter",
+    pdf:"/pdf-tools",
+    age:"/age-calculator",
+    percentage:"/percentage-calculator",
+    emi:"/emi-calculator",
+    words:"/word-counter",
+    qr:"/qr-code-generator",
+    units:"/unit-converter",
+    gst:"/gst-calculator",
+    invoice:"/invoice-generator"
+  };
+  const toolSeo={
+    image:{title:"Free Online Image Tools – Compress & Resize Images | Smart Tool",description:"Compress and resize JPG and PNG images online with Smart Tool's free image tools. Quick image editing directly in your browser."},
+    imageConverter:{title:"Free Image Converter – JPG, PNG & WebP | Smart Tool",description:"Convert images online between JPG, PNG and WebP formats with this free image format converter. Simple browser-based image conversion."},
+    pdf:{title:"Free Online PDF Tools – Merge, Split & Compress PDF | Smart Tool",description:"Use free online PDF tools to merge PDF files, extract or rotate pages, split documents and reduce PDF file size."},
+    age:{title:"Free Age Calculator – Calculate Age in Years, Months & Days | Smart Tool",description:"Calculate your exact age in years, months and days from your date of birth. Free online age calculator with an optional calculation date."},
+    percentage:{title:"Free Percentage Calculator – Find Percentages & Change | Smart Tool",description:"Calculate a percentage of a number, find what percent one value is of another, calculate percentage change and discounts for free."},
+    emi:{title:"Free EMI Calculator – Monthly Loan Payment Calculator | Smart Tool",description:"Calculate estimated monthly loan EMI, total interest and total repayment using loan amount, annual interest rate and tenure."},
+    words:{title:"Free Word Counter – Count Words & Characters Online | Smart Tool",description:"Count words, characters and sentences, and estimate reading time with this free online word counter."},
+    qr:{title:"Free QR Code Generator – Create & Download QR Codes | Smart Tool",description:"Create a downloadable QR code from a website link or text using this free online QR code generator."},
+    units:{title:"Free Unit Converter – Length, Weight & Temperature | Smart Tool",description:"Convert common units for length, weight and temperature with this free online unit converter."},
+    gst:{title:"Free GST Calculator – Add or Remove GST Online | Smart Tool",description:"Calculate GST amounts in India. Add GST to a base price or remove GST from an inclusive amount using common GST rates."},
+    invoice:{title:"Free Invoice Generator – Create GST Invoices as PDF | Smart Tool",description:"Create a professional invoice online with items, quantities, GST and discounts, then download or print it as a PDF for free."}
+  };
+  function applyToolSeo(name){
+    const data=name?toolSeo[name]:null;
+    const title=data?data.title:"Free Image Converter, PDF Tools & Calculators | Smart Tool";
+    const description=data?data.description:"Use free online tools from Smart Tool: image converter (JPG, PNG, WebP), image compressor, PDF tools, age and percentage calculators, EMI, QR code, unit converter, GST and invoice generator.";
+    document.title=title;
+    const desc=document.querySelector('meta[name="description"]');
+    if(desc)desc.setAttribute("content",description);
+    [["og:title",title],["og:description",description],["twitter:title",title],["twitter:description",description]].forEach(([key,value])=>{
+      const meta=document.querySelector('meta[property="'+key+'"],meta[name="'+key+'"]');
+      if(meta)meta.setAttribute("content",value);
+    });
+    let canonical=document.querySelector('link[rel="canonical"]');
+    if(!canonical){canonical=document.createElement("link");canonical.rel="canonical";document.head.appendChild(canonical)}
+    canonical.href="https://smart-tool-5bece.web.app"+(data?toolRoutes[name]:"/");
+  }
+  function toolFromPath(){
+    const path=location.pathname.replace(/\/$/,"")||"/";
+    return Object.keys(toolRoutes).find(name=>toolRoutes[name]===path)||null;
+  }
+  window.addEventListener("popstate",()=>{
+    const name=toolFromPath();
+    if(name)openTool(name,false);
+    else closeTool(false);
+  });
+  const initialTool=toolFromPath();
+  if(initialTool)openTool(initialTool,false);
+
 })();
