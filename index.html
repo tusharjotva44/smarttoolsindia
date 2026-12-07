@@ -238,7 +238,7 @@
     const app=initializeApp(firebaseConfig);
     const db=getFirestore(app);
     const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-    const safeUrl=value=>{try{const u=new URL(value,location.href);return ["http:","https:"].includes(u.protocol)?u.href:"#"}catch{return "#"}};
+    const safeUrl=value=>{try{const u=new URL(value,location.href);if(!["http:","https:"].includes(u.protocol))return "#";if(["localhost","127.0.0.1","0.0.0.0"].includes(u.hostname))return new URL(u.pathname+u.search+u.hash,location.origin).href;return u.href}catch{return "#"}};
     async function loadPublishedAd(){
       try{
         const snap=await getDoc(doc(db,"ads","live"));
