@@ -7,6 +7,52 @@
       "**/.*",
       "**/node_modules/**"
     ],
-    "cleanUrls": false
+    "cleanUrls": false,
+    "rewrites": [
+      {
+        "source": "/image-tools",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/image-converter",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/pdf-tools",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/age-calculator",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/percentage-calculator",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/emi-calculator",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/word-counter",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/qr-code-generator",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/unit-converter",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/gst-calculator",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/invoice-generator",
+        "destination": "/index.html"
+      }
+    ]
   }
 }
